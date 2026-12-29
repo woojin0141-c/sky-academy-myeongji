@@ -576,3 +576,48 @@ a:hover > .studio-arrow {
 .article-prose a:hover {
   color: var(--color-sky-navy);
 }
+
+/* ============================================================
+   Galaxy Z Fold Cover Screen (<= 389px, e.g. 344px) Optimization
+   ============================================================ */
+@media (max-width: 389px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  main section {
+    overflow-x: clip;
+  }
+
+  #hero-route-card {
+    padding: 0.75rem !important;
+    border-radius: 18px !important;
+  }
+
+  #hero-route-card > div:first-child,
+  #hero-route-card > div:nth-of-type(2) {
+    padding: 0.7rem 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+
+  #hero-route-cycle {
+    top: 46px !important;
+    right: 12px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  #hero-route-start {
+    font-size: 0.875rem !important;
+  }
+
+  #hero-route-end {
+    font-size: 0.9375rem !important;
+  }
+
+  [data-sticky-tab] {
+    padding-left: 0.6rem !important;
+    padding-right: 0.6rem !important;
+    font-size: 11px !important;
+  }
+}
