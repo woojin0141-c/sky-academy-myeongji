@@ -15,7 +15,7 @@ keyPrograms:
   - '수학 5단계 심화 루틴 & 영어 5기능 프로그램'
   - 'SKY 자체 경시대회 및 실전 모의평가'
 featured: true
-order: 4
+order: 6
 coverImage: '/images/study-consultation.webp'
 coverAlt: '명지중 재원생 공군 항공과학고 합격을 함께 만든 SKY영수학원 학습 공간'
 blogUrl: 'https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=223399568588'

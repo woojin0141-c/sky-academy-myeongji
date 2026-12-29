@@ -16,7 +16,7 @@ keyPrograms:
   - '기숙사생 주말 특강 · 보충 연계 시스템'
   - '수요일 모의고사 TEST · 자이스토리·변형문제 파이널'
 featured: true
-order: 3
+order: 5
 coverImage: '/images/hero-classroom.webp'
 coverAlt: '경일고 재원생 서울대·교원대·이화여대·경북대 대입 합격을 배출한 SKY영수학원'
 blogUrl: 'https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=223704847268'

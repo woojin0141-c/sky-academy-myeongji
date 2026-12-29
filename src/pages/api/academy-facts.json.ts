@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
   const generatedAt = new Date().toISOString();
 
   const payload = {
-    schemaVersion: '1.0',
+    schemaVersion: '2.0',
     generatedAt,
     updatedDate: generatedAt.slice(0, 10),
     organization: {
@@ -28,12 +28,20 @@ export const GET: APIRoute = async () => {
       foundingDate: academy.foundingDate,
       phone: academy.phone,
       phoneInternational: academy.phoneInternational,
+      kakaoChannel: academy.social.kakaoChannel.handle,
       address: academy.address,
       hours: academy.hours,
       serviceAreas: academy.serviceAreas,
       credentials: academy.credentials,
-      sameAs: [academy.social.naverBlog.url, academy.address.naverMapUrl, academy.address.kakaoMapUrl],
+      sameAs: [
+        academy.social.naverBlog.url,
+        academy.reform2027.blogNoticeUrl,
+        academy.reform2027.blogNotebookUrl,
+        academy.address.naverMapUrl,
+        academy.address.kakaoMapUrl,
+      ],
     },
+    reform2027: academy.reform2027,
     counts: {
       results: results.length,
       schoolHubs: SCHOOL_HUBS.length,
@@ -49,7 +57,7 @@ export const GET: APIRoute = async () => {
       title: s.title,
       shortTitle: s.shortTitle,
       schoolGroup: s.schoolGroup,
-      url: `${baseUrl}/schools/${s.slug}`,
+      url: `${baseUrl}/schools/${s.slug}/`,
       answerSummary: s.answerSummary,
     })),
     guides: GUIDES.map((g) => ({
@@ -57,7 +65,7 @@ export const GET: APIRoute = async () => {
       title: g.title,
       shortTitle: g.shortTitle,
       updatedDate: g.updatedDate,
-      url: `${baseUrl}/guides/${g.slug}`,
+      url: `${baseUrl}/guides/${g.slug}/`,
       answerSummary: g.answerSummary,
       targetQueries: g.targetQueries,
     })),
@@ -69,7 +77,7 @@ export const GET: APIRoute = async () => {
       grade: r.data.grade,
       subject: r.data.subject,
       publishedDate: r.data.publishedDate,
-      url: `${baseUrl}/results/${r.id}`,
+      url: `${baseUrl}/results/${r.id}/`,
       summary: r.data.summary,
       highlights: r.data.highlights,
       ...(r.data.blogUrl ? { blogUrl: r.data.blogUrl } : {}),
@@ -78,13 +86,15 @@ export const GET: APIRoute = async () => {
     discovery: {
       agentCard: `${baseUrl}/.well-known/agent-card.json`,
       academyFactsJson: `${baseUrl}/api/academy-facts.json`,
+      tuitionScheduleJson: `${baseUrl}/api/tuition-schedule.json`,
+      inquiryApiEndpoint: `${baseUrl}/api/inquiry`,
       llmsTxt: `${baseUrl}/llms.txt`,
       llmsFullTxt: `${baseUrl}/llms-full.txt`,
       sitemap: `${baseUrl}/sitemap-index.xml`,
       rss: `${baseUrl}/rss.xml`,
       reservationUrl: `${baseUrl}/#reservation`,
-      diagnosisUrl: `${baseUrl}/diagnosis`,
-      curriculumUrl: `${baseUrl}/curriculum`,
+      diagnosisUrl: `${baseUrl}/diagnosis/`,
+      curriculumUrl: `${baseUrl}/curriculum/`,
     },
   };
 

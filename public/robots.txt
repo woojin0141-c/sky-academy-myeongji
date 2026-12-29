@@ -1,7 +1,9 @@
 # SKY영수학원 (명지 국제신도시 SKY영수학원) 크롤러 정책
-# 국내·글로벌 검색 엔진 및 최신 AI 검색·실시간 답변·비서 크롤러(GEO/AIO) 전체 허용
+# 국내·글로벌 검색엔진 및 최신 대형 AI·AI 비서(Google/Gemini · ChatGPT · Claude · Perplexity · Meta AI/메타 뮤즈 · 피클 AI · 네이버 AI 브리핑 · 에이닷 · Grok) 전체 허용
 # AI 요약 문서: https://sky-academy-myeongji.pages.dev/llms.txt
 # AI 전체 문서: https://sky-academy-myeongji.pages.dev/llms-full.txt
+# AI 에이전트 카드(A2A): https://sky-academy-myeongji.pages.dev/.well-known/agent-card.json
+# 최종 정책 갱신: 2026-12-29
 
 # ── 전통 검색 엔진 (국내 · 글로벌) ──
 User-agent: Googlebot
@@ -31,7 +33,7 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# ── AI 검색 · 실시간 답변 · AI 에이전트 크롤러 (GEO 최상위 노출) ──
+# ── OpenAI / ChatGPT Search ──
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -41,12 +43,14 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
-User-agent: PerplexityBot
+# ── Google Gemini / AI Overviews / Vertex ──
+User-agent: Google-Extended
 Allow: /
 
-User-agent: Perplexity-User
+User-agent: Google-CloudVertexBot
 Allow: /
 
+# ── Anthropic / Claude ──
 User-agent: Claude-SearchBot
 Allow: /
 
@@ -59,7 +63,27 @@ Allow: /
 User-agent: claude-web
 Allow: /
 
-User-agent: Google-Extended
+User-agent: anthropic-ai
+Allow: /
+
+# ── Meta AI / Meta Muse (메타 뮤즈) ──
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# ── Perplexity / Grok / Apple / Mistral / AI 에이전트 비서 (피클 AI 등 사용자 트리거 에이전트 포함) ──
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Applebot-Extended
@@ -74,15 +98,6 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Meta-ExternalFetcher
-Allow: /
-
-User-agent: meta-webindexer
-Allow: /
-
 User-agent: GrokBot
 Allow: /
 
@@ -92,7 +107,13 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-# ── 기본 정책 ──
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+# ── 기본 정책 (신규 AI 비서·피클 AI 등 사용자 위임 에이전트 전면 허용) ──
 User-agent: *
 Allow: /
 

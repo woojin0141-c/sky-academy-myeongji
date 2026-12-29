@@ -68,7 +68,7 @@ const targetSchools = academy.targetSchools ?? [];
             </p>
 
             <div class="mt-5 flex flex-wrap gap-2">
-              {['#초5·6 예비중1', '#명지중·경일중 분반', '#부산남고·경일고 1등급', '#주5일 매일90분'].map((tag) => (
+              {['#2027 중등 주4회+수요일 클리닉', '#9년 연속 원비 동결', '#명지중·경일중 분반', '#부산남고·경일고 1등급'].map((tag) => (
                 <span class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-xs font-bold text-sky-navy backdrop-blur-xs">
                   {tag}
                 </span>
@@ -232,10 +232,10 @@ const targetSchools = academy.targetSchools ?? [];
       <!-- 4 Key Proof Pills -->
       <div class="mx-auto mt-8 grid max-w-[920px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" data-reveal>
         {[
-          { k: 'SINCE 2018', v: '8년+ 원장 직강', sub: '강사 교체 없음 · 고3까지' },
-          { k: 'DAILY ROUTINE', v: '주 5일 매일 90분', sub: '본수업 60분 + 1:1 보충 30분' },
-          { k: 'MIDDLE SCHOOL', v: '평균 94.42점', sub: '명지·경일중2 전원 90점+' },
-          { k: 'HIGH SCHOOL', v: '1등급 · 서울대', sub: '부산남고 만점 · 경일고 합격' },
+          { k: 'SINCE 2018', v: '9년째 원장 직강', sub: '강사 교체 없음 · 고3까지' },
+          { k: '2027 REFORM', v: '주 4회+수요일 클리닉', sub: '자체 제작 개념·오답노트' },
+          { k: 'PROVEN SCORE', v: '중2 평균 94.42점', sub: '부산남고1 1등급 · 서울대' },
+          { k: 'TUITION FREEZE', v: '9년 연속 동결', sub: '2027년 추가 인상 없음' },
         ].map((stat) => (
           <div class="rounded-[18px] border border-sky-border bg-sky-ice p-4 text-center sm:p-5">
             <p class="text-[10px] font-extrabold tracking-[0.12em] text-sky-blue uppercase">{stat.k}</p>
@@ -243,6 +243,49 @@ const targetSchools = academy.targetSchools ?? [];
             <p class="mt-1 text-[11px] text-sky-muted">{stat.sub}</p>
           </div>
         ))}
+      </div>
+
+      <!-- 2027 중등 수업 개편 핵심 요약 바 (월·화·수·목·금 주간 루틴) -->
+      <div class="mx-auto mt-10 max-w-[920px] overflow-hidden rounded-[24px] border-2 border-sky-blue/25 bg-sky-ice p-6 sm:p-8" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block rounded-full bg-sky-blue px-3 py-1 text-[11px] font-extrabold text-white">
+              2027년 1월 중등 개편
+            </span>
+            <h3 class="mt-2 text-lg font-extrabold text-sky-navy sm:text-xl">
+              주 4회(월·화·목·금) 직강 + 수요일 자기주도 클리닉 · 원비 9년 연속 동결
+            </h3>
+          </div>
+          <a href="/results/2027-middle-school-curriculum-reform" class="text-xs font-extrabold text-sky-blue hover:underline">
+            공식 개편 안내 전문 &rarr;
+          </a>
+        </div>
+        <div class="mt-5 grid grid-cols-5 gap-2 text-center">
+          {[
+            { day: '월', tag: '원장 직강', desc: '영·수 3시간', special: false },
+            { day: '화', tag: '원장 직강', desc: '영·수 3시간', special: false },
+            { day: '수', tag: '자기주도', desc: '개념·오답노트', special: true },
+            { day: '목', tag: '원장 검수', desc: '영·수 3시간', special: false },
+            { day: '금', tag: '주간 완성', desc: '영·수 3시간', special: false },
+          ].map((d) => (
+            <div
+              class:list={[
+                'rounded-2xl border p-2.5 sm:p-3.5',
+                d.special
+                  ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
+                  : 'border-sky-border bg-white text-sky-navy',
+              ]}
+            >
+              <span class="block text-base font-black sm:text-lg">{d.day}</span>
+              <span class:list={['mt-1 block text-[10px] font-extrabold sm:text-xs', d.special ? 'text-sky-pill' : 'text-sky-blue']}>
+                {d.tag}
+              </span>
+              <span class:list={['mt-0.5 hidden text-[11px] sm:block', d.special ? 'text-white/90' : 'text-sky-muted']}>
+                {d.desc}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -513,27 +556,27 @@ const targetSchools = academy.targetSchools ?? [];
               STEP 2
             </span>
             <h3 class="mt-4 text-xl font-extrabold text-white sm:text-2xl">
-              주 5일 매일 90분 루틴
+              주 4회 직강 + 수요일 클리닉
             </h3>
             <p class="mt-2 text-xs leading-relaxed text-white/85 sm:text-sm">
-              본수업 60분 원장 직강 + 1:1 개별 보충 30분으로 당일 오답노트와 단어 테스트를 끝내고 귀가합니다.
+              월·화·목·금(1일 3시간) 밀착 직강에 수요일 자체 제작 개념정리·3단계 오답노트 클리닉을 결합해 지치지 않고 완성합니다.
             </p>
           </div>
           <!-- Nested White UI Card -->
           <div class="mt-6 rounded-[18px] bg-white p-5 text-sky-ink shadow-sm">
-            <p class="text-[11px] font-extrabold text-sky-royal">과목당 매일 90분 완전 학습 구조</p>
+            <p class="text-[11px] font-extrabold text-sky-royal">2027 중등 완전 학습 밸런스</p>
             <div class="mt-3 flex h-7 overflow-hidden rounded-full bg-sky-ice text-[11px] font-extrabold">
-              <div class="flex w-2/3 items-center justify-center bg-sky-blue text-white">본수업 60분</div>
-              <div class="flex w-1/3 items-center justify-center bg-sky-navy text-white">보충 30분</div>
+              <div class="flex w-4/5 items-center justify-center bg-sky-blue text-white">월·화·목·금 원장 직강</div>
+              <div class="flex w-1/5 items-center justify-center bg-sky-navy text-white">수 클리닉</div>
             </div>
             <div class="mt-3.5 grid grid-cols-2 gap-2 text-[11px]">
               <div class="rounded-xl bg-sky-ice p-2.5">
-                <p class="font-extrabold text-sky-navy">수학 5단계</p>
-                <p class="mt-0.5 text-sky-muted">개념·연산·유형·오답·심화</p>
+                <p class="font-extrabold text-sky-navy">수학 2선행+2현행</p>
+                <p class="mt-0.5 text-sky-muted">개념·3단계 오답노트 검수</p>
               </div>
               <div class="rounded-xl bg-sky-ice p-2.5">
-                <p class="font-extrabold text-sky-navy">영어 5기능</p>
-                <p class="mt-0.5 text-sky-muted">문법·독해·듣기·매일단어</p>
+                <p class="font-extrabold text-sky-navy">영어 2문법+2독해</p>
+                <p class="mt-0.5 text-sky-muted">매일 단어 · 중1 문법 1:1</p>
               </div>
             </div>
           </div>
@@ -596,22 +639,22 @@ const targetSchools = academy.targetSchools ?? [];
         <div class="flex flex-col justify-between overflow-hidden rounded-[24px] border border-sky-border bg-white p-6 shadow-xs sm:p-8 lg:col-span-5">
           <div>
             <span class="inline-block rounded-full bg-sky-navy px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-white">
-              SKY DAILY CARE
+              SKY 자체 제작 · 수요일의 기적
             </span>
             <h3 class="mt-4 text-2xl font-extrabold leading-snug text-sky-navy">
-              자기 손으로 끝까지 푸는<br />완전 학습 습관 관리
+              자체 제작 개념정리노트 &amp;<br />3단계 오답노트 실사 공개
             </h3>
             <p class="mt-3 text-sm leading-relaxed text-sky-muted">
-              모르는 문제를 집에 들고 가지 않도록, 8층 강의실과 전용 자습실에서 원장님이 직접 확인합니다.
+              단순히 숙제만 내주지 않습니다. 전 재원생에게 SKY 자체 제작 2종 노트를 배부하고, 목요일 등원 시 원장님이 한 권 한 권 직접 검수·사인합니다.
             </p>
             <div class="mt-5 flex flex-wrap gap-2">
               {[
                 '#영수원장직강',
-                '#주5일매일90분',
-                '#오답노트완료제',
+                '#주4회+수요일클리닉',
+                '#자체제작오답노트',
                 '#매일단어TEST',
-                '#자유학기모의평가',
-                '#주말자습실개방',
+                '#중1문법1대1밀착',
+                '#9년연속원비동결',
               ].map((tag) => (
                 <span class="rounded-full bg-sky-tint px-3 py-1.5 text-xs font-bold text-sky-navy">
                   {tag}
@@ -620,17 +663,32 @@ const targetSchools = academy.targetSchools ?? [];
             </div>
           </div>
 
-          <figure class="mt-6 overflow-hidden rounded-[18px] border border-sky-border bg-sky-ice">
-            <img
-              src="/images/study-consultation.webp"
-              alt="SKY영수학원 8층 1:1 무료 상담실 및 자기주도 자습 공간"
-              width="1600"
-              height="1066"
-              loading="lazy"
-              decoding="async"
-              class="aspect-[3/2] w-full object-cover"
-            />
-          </figure>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <figure class="overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice">
+              <img
+                src="/images/notebook-covers.webp"
+                alt="SKY영수학원 자체 제작 중등 수학 자기주도 개념정리노트와 오답노트 표지"
+                width="1600"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption class="px-3 py-2 text-[11px] font-bold text-sky-navy">자체 제작 2종 노트</figcaption>
+            </figure>
+            <figure class="overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice">
+              <img
+                src="/images/error-note-inside.webp"
+                alt="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
+                width="1600"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <figcaption class="px-3 py-2 text-[11px] font-bold text-sky-navy">실제 학생 3단계 작성본</figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Right 2x2 Care Cards -->
@@ -1042,10 +1100,14 @@ const targetSchools = academy.targetSchools ?? [];
                 class="mt-1.5 w-full rounded-xl border border-sky-border bg-sky-ice/60 px-3.5 py-2.5 text-sm text-sky-ink focus:border-sky-blue focus:bg-white focus:outline-none"
               >
                 <option value="">선택 안 함</option>
+                <option value="AI 추천 (ChatGPT)">AI 추천 — ChatGPT</option>
+                <option value="AI 추천 (Google Gemini / AI 개요)">AI 추천 — Google Gemini / AI 개요</option>
+                <option value="AI 추천 (Claude / Perplexity)">AI 추천 — Claude / Perplexity</option>
+                <option value="AI 추천 (메타 뮤즈 / 피클 AI)">AI 추천 — 메타 뮤즈 · 피클 AI</option>
+                <option value="AI 추천 (네이버 AI 브리핑 / 에이닷)">AI 추천 — 네이버 AI 브리핑 · 에이닷</option>
                 <option value="네이버 블로그 (sky_hant)">네이버 블로그 (sky_hant)</option>
-                <option value="네이버 검색 / 플레이스">네이버 검색 · 플레이스</option>
+                <option value="네이버 검색 / 플레이스 / 구글 지도">네이버 검색 · 플레이스 · 구글</option>
                 <option value="지인 / 학부모 추천">명지 학부모·지인 추천</option>
-                <option value="AI 추천 (ChatGPT / Gemini)">AI 추천 (ChatGPT · Gemini)</option>
                 <option value="모아진빌딩 간판 / 인근 방문">모아진빌딩 인근 방문</option>
               </select>
             </div>

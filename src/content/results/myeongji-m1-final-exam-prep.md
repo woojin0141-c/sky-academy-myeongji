@@ -16,7 +16,7 @@ keyPrograms:
   - '서술형 40% 전용 답안 작성 클리닉'
   - '주 5일 영·수 교차 수업 & 매일 단어 테스트'
 featured: true
-order: 5
+order: 7
 coverImage: '/images/hero-classroom.webp'
 coverAlt: '명지중·경일중 1학년 자유학기제 실전 대비 수업이 진행되는 SKY영수학원'
 blogUrl: 'https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224450400044'

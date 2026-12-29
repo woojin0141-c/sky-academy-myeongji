@@ -108,6 +108,18 @@ const breadcrumbSchema = {
         </div>
       </dl>
 
+      {item.data.coverImage && (
+        <figure class="mt-8 overflow-hidden rounded-[22px] border border-sky-border bg-sky-ice">
+          <img
+            src={item.data.coverImage}
+            alt={item.data.coverAlt ?? item.data.title}
+            loading="eager"
+            decoding="async"
+            class="max-h-[560px] w-full object-contain bg-sky-ice"
+          />
+        </figure>
+      )}
+
       <section class="mt-8 grid gap-6 md:grid-cols-2">
         <div class="rounded-2xl border border-sky-border bg-sky-tint/70 p-6">
           <h2 class="text-xs font-extrabold tracking-wider text-sky-blue uppercase">Key Highlights</h2>

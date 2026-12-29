@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "sync:blog": "node scripts/sync-blog.mjs",
-    "sync:test": "node scripts/sync-blog.mjs --self-test"
+    "sync:test": "node scripts/sync-blog.mjs --self-test",
+    "indexnow": "node scripts/ping-indexnow.mjs",
+    "geo:audit": "node scripts/audit-geo.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

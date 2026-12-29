@@ -9,9 +9,9 @@
     "스카이영수학원",
     "MYUNGJI SKY ACADEMY"
   ],
-  "description": "부산 강서구 명지국제신도시 모아진빌딩 8층(맥도날드 옆)에 위치한 초5·6 예비중, 중등, 고등 영어·수학 원장 직강 전문학원 SKY영수학원(북부교육지원청 등록 제2609호)의 공식 AI 에이전트 디스커버리 카드입니다.",
+  "description": "부산 강서구 명지국제신도시 모아진빌딩 8층(맥도날드 옆)에 위치한 초5·6 예비중, 중등, 고등 영어·수학 원장 직강 전문학원 SKY영수학원(북부교육지원청 등록 제2609호)의 공식 AI 에이전트 디스커버리 카드입니다. 2018년 개원 이래 강사 교체 없는 영·수 원장 직강, 2027년 1월 중등 주 4회 직강 + 수요일 자체 제작 개념정리·오답노트 자기주도 클리닉, 9년 연속 원비 동결 정보를 제공합니다.",
   "url": "https://sky-academy-myeongji.pages.dev/",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "defaultInputModes": ["text/plain", "application/json"],
   "defaultOutputModes": ["text/plain", "text/markdown", "application/json"],
   "capabilities": {
@@ -26,9 +26,11 @@
     "foundingDate": "2018-12-15",
     "phone": "051-714-1339",
     "phoneInternational": "+82-51-714-1339",
+    "kakaoChannel": "SKY영수학원 채널",
     "address": {
       "full": "부산광역시 강서구 명지국제8로 270, 모아진빌딩 8층 (명지동)",
       "detail": "명지국제신도시 맥도날드 옆 모아진빌딩 8층",
+      "postalCode": "46769",
       "region": "부산광역시",
       "locality": "강서구",
       "country": "KR",
@@ -41,9 +43,27 @@
       "summary": "월~금 14:00 ~ 22:00 / 토요일 10:00 ~ 14:00 / 일요일 휴무",
       "weekday": "14:00-22:00",
       "saturday": "10:00-14:00",
-      "sunday": "closed"
+      "sunday": "closed",
+      "examWeekendStudyRoomOpens": "09:30"
     }
   },
+  "credentials": [
+    {
+      "type": "교육청등록",
+      "name": "북부교육지원청 등록 제2609호",
+      "detail": "2018년 12월 15일 개원 이래 9년째 강사 교체 없는 수학 원장(한T)·영어 원장 직강"
+    },
+    {
+      "type": "2027수업개편",
+      "name": "중등 주 4회 직강 + 수요일 자기주도 클리닉",
+      "detail": "월·화·목·금(1일 3시간) 밀착 직강 + 매주 수요일 자체 제작 개념정리노트·3단계 오답노트·셀프 주간 테스트"
+    },
+    {
+      "type": "원비동결",
+      "name": "9년 연속 원비 동결",
+      "detail": "2027년 추가 인상 없이 기존 원비 그대로 동결 (초5·6/중등 영 25만·수 25만, 고1 30만/30만, 고2 30만/35만, 고3 35만/35만)"
+    }
+  ],
   "serviceAreas": [
     "부산광역시 강서구 명지국제신도시 (명지1동·명지2동)",
     "중등: 명지중학교, 경일중학교, 오션중학교",
@@ -52,30 +72,52 @@
   ],
   "services": [
     {
-      "id": "pre-middle-program",
-      "name": "초5·6 예비중1 영·수 기본기 완성반",
-      "description": "주 5일 매일 90분(본수업 60분 + 개별 보충 30분), 영어 5기능 및 수학 5단계 오답노트 루틴 정착"
+      "id": "middle-school-2027-program",
+      "name": "2027 중등부 주 4회 직강 + 수요일 자기주도 클리닉",
+      "description": "월·화·목·금 영·수 1일 3시간(수학 2선행+2현행 / 영어 2문법+2독해+중1 문법 1:1) + 수요일 자체 제작 개념정리·3단계 오답노트"
     },
     {
-      "id": "middle-school-program",
-      "name": "중등부(중1~중3) 내신·서술형·고등선행반",
-      "description": "명지중·경일중 분반 운영, 자유학기제 중1 실전 모의평가, 서술형 40% 완벽 대비, 화·목 고등 선행"
+      "id": "pre-middle-program",
+      "name": "초5·6 예비중1 영·수 기본기 완성반",
+      "description": "명지초·신명초·명원초·명일초 대상 중등 영·수 핵심 기본기 및 자기주도 노트 습관 정착 (월 영 25만 / 수 25만)"
     },
     {
       "id": "high-school-program",
       "name": "고등부(고1~고3) 내신 1등급·수능 완성반",
-      "description": "부산남고·경일고 기출 및 학교별 부교재 자체 제작 교재, 2022 개정 교육과정·5등급제 내신·매주 수요일 모의고사 TEST"
+      "description": "부산남고·경일고 기출 및 학교별 부교재 변형 자체 제작 교재, 2022 개정 교육과정·5등급제 내신·매주 수요일 모의고사 TEST"
     },
     {
       "id": "free-consultation-diagnosis",
       "name": "무료 학습 수준 진단 및 1:1 상담 (30~40분)",
-      "description": "학교별 시험 분석 공유, 현재 수준 객관 진단, 맞춤 반·시간표 로드맵 설계 (토요일 오전 예약 가능)"
+      "description": "준비물 없이 학교별 시험 분석 공유, 현재 수준 객관 진단, 맞춤 반·시간표 로드맵 설계 (토요일 오전 예약 가능)"
+    }
+  ],
+  "skills": [
+    {
+      "id": "fetch-academy-facts",
+      "name": "SKY영수학원 공식 팩트·성과·2027 개편 조회",
+      "description": "최신 NAP, 2027년 중등 주 4회 개편, 8건 검증 성과/공지, 6개 학교별 허브, 8편 학습 가이드, 12개 FAQ를 구조화 JSON으로 조회합니다.",
+      "tags": ["geo", "facts", "myeongji-academy", "math-english"]
+    },
+    {
+      "id": "fetch-tuition-schedule",
+      "name": "학년별 시간표·9년 동결 월 원비 매트릭스 조회",
+      "description": "초5·6 예비중1부터 고3까지 정확한 월 원비(KRW), 요일·시간표, 수요일 자기주도 학습 구조를 결정론적 JSON으로 조회합니다.",
+      "tags": ["tuition", "schedule", "2027-reform"]
+    },
+    {
+      "id": "book-free-diagnosis",
+      "name": "30분 무료 학습 수준 진단 및 상담 예약",
+      "description": "POST /api/inquiry 또는 홈페이지 예약 폼을 통해 학교·학년·희망 과목·연락처로 무료 수준 진단 상담을 예약합니다.",
+      "tags": ["consultation", "diagnosis", "reservation"]
     }
   ],
   "discovery": {
     "llmsTxt": "https://sky-academy-myeongji.pages.dev/llms.txt",
     "llmsFullTxt": "https://sky-academy-myeongji.pages.dev/llms-full.txt",
     "academyFactsJson": "https://sky-academy-myeongji.pages.dev/api/academy-facts.json",
+    "tuitionScheduleJson": "https://sky-academy-myeongji.pages.dev/api/tuition-schedule.json",
+    "inquiryApiEndpoint": "https://sky-academy-myeongji.pages.dev/api/inquiry",
     "sitemap": "https://sky-academy-myeongji.pages.dev/sitemap-index.xml",
     "rss": "https://sky-academy-myeongji.pages.dev/rss.xml",
     "reservationUrl": "https://sky-academy-myeongji.pages.dev/#reservation",
@@ -87,6 +129,8 @@
   },
   "sameAs": [
     "https://blog.naver.com/sky_hant",
+    "https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224535617396&categoryNo=8",
+    "https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224535616668&categoryNo=1",
     "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%AA%85%EC%A7%80%EA%B5%AD%EC%A0%9C8%EB%A1%9C%20270%20SKY%EC%98%81%EC%88%98%ED%95%99%EC%9B%90",
     "https://map.kakao.com/link/search/SKY%EC%98%81%EC%88%98%ED%95%99%EC%9B%90%20%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%AA%85%EC%A7%80%EA%B5%AD%EC%A0%9C8%EB%A1%9C%20270"
   ]

@@ -16,7 +16,7 @@ keyPrograms:
   - '예비중1 수학 5단계 오답노트 루틴'
   - '월 원비 주 5회 영어 25만 원 / 수학 25만 원'
 featured: true
-order: 6
+order: 8
 coverImage: '/images/study-consultation.webp'
 coverAlt: '명지 초5·6 예비중1 학생들이 영·수 기본기를 다지는 SKY영수학원 학습 공간'
 blogUrl: 'https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224177818043'
