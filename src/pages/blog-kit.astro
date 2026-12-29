@@ -8,13 +8,14 @@ import {
   BLOG_THEME_COLORS,
 } from '../data/blogKit';
 
+const mobileAssets = BLOG_ASSETS.filter((a) => a.group === 'mobile');
 const themeAssets = BLOG_ASSETS.filter((a) => a.group === 'theme');
 const widgetAssets = BLOG_ASSETS.filter((a) => a.group === 'widget');
 ---
 
 <BaseLayout
-  title={`네이버 블로그 테마 · 위젯 · 자동 포스팅 키트 | ${academy.name}`}
-  description="SKY영수학원 공식 네이버 블로그(blog.naver.com/sky_hant) 배경 스킨, 타이틀 배너, 모바일 커버, 사이드바 위젯 6종 HTML 코드 및 자동 작성 SEO 포스팅 5편 원클릭 복사 스튜디오입니다."
+  title={`네이버 블로그 모바일·PC 테마 · 위젯 · 자동 포스팅 키트 | ${academy.name}`}
+  description="SKY영수학원 공식 네이버 블로그(blog.naver.com/sky_hant) 우진토탈하우징 스타일 모바일 풀스크린 커버, 1:1 대표글 썸네일 4종, 말풍선 CTA 2종, PC 배경·위젯 6종 및 자동 작성 SEO 포스팅 5편 원클릭 스튜디오입니다."
   canonicalPath="/blog-kit"
   includeFaqSchema={false}
   noindex={true}
@@ -26,14 +27,14 @@ const widgetAssets = BLOG_ASSETS.filter((a) => a.group === 'widget');
         <div>
           <span class="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-xs font-extrabold text-sky-blue shadow-2xs">
             <span class="sky-pulse-dot h-2 w-2 rounded-full bg-sky-teal"></span>
-            NAVER BLOG STUDIO · sky_hant 전용
+            NAVER BLOG STUDIO · 모바일 + PC 풀세트
           </span>
           <h1 class="mt-3 text-3xl font-black tracking-[-0.03em] text-sky-navy sm:text-4xl">
-            네이버 블로그 배경 · 위젯 · 테마 &amp; 자동 포스팅 키트
+            우진토탈하우징 스타일 · 모바일 &amp; PC 블로그 테마 키트
           </h1>
           <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#1f3b64] sm:text-base">
-            공식 홈페이지와 동일한 SKY Blue 톤으로 제작된 <strong>테마·배경·위젯 11종</strong>과
-            <strong>네이버 SEO 최적화 자동 작성 포스팅 5편</strong>을 원클릭으로 다운로드·복사해 바로 적용하세요.
+            네이버 블로그 앱(모바일)에서는 PC 사이드바 위젯이 보이지 않습니다. 모바일에서도 우진토탈하우징 블로그처럼
+            고급스럽게 보이도록 <strong>모바일 풀스크린 커버 · 원형 아바타 · 1:1 대표글 카드 4종 · 본문 말풍선 CTA 2종</strong>을 완벽 제작했습니다.
           </p>
         </div>
         <a
@@ -50,12 +51,151 @@ const widgetAssets = BLOG_ASSETS.filter((a) => a.group === 'widget');
 
   <div class="bg-white py-14 sm:py-20">
     <div class="mx-auto max-w-[1160px] space-y-16 px-5 sm:px-6">
-      <!-- 1. Live Naver Blog Theme Preview -->
+      <!-- 0. Woojin-Style Mobile Naver Blog Live Preview (375px Phone Mockup + 3-Min Guide) -->
       <section data-reveal>
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span class="text-xs font-extrabold text-sky-blue uppercase">01. Live Theme Preview</span>
-            <h2 class="mt-1 text-2xl font-extrabold text-sky-navy">완성된 SKY Blue 네이버 블로그 적용 미리보기</h2>
+            <span class="text-xs font-extrabold text-sky-blue uppercase">00. Mobile Naver Blog Preview (우진토탈하우징 스타일)</span>
+            <h2 class="mt-1 text-2xl font-extrabold text-sky-navy">모바일 네이버 블로그 앱 실제 적용 미리보기</h2>
+          </div>
+          <span class="rounded-full bg-sky-navy px-3.5 py-1 text-xs font-bold text-white">
+            모바일 375×520 안전영역 · 1:1 대표글 · 말풍선 CTA
+          </span>
+        </div>
+
+        <div class="mt-6 grid items-start gap-8 lg:grid-cols-12">
+          <!-- Left: Realistic 375px Mobile Naver Blog Frame -->
+          <div class="flex justify-center lg:col-span-5">
+            <div class="w-full max-w-[360px] overflow-hidden rounded-[36px] border-[6px] border-sky-dark bg-[#f4f6f8] shadow-[0_24px_60px_rgba(3,40,95,0.2)]">
+              <!-- Full-bleed 375x520 Mobile Cover with Naver Overlay Simulation -->
+              <div class="relative aspect-[375/500] w-full overflow-hidden">
+                <img
+                  src="/images/blog-mobile-cover.png"
+                  alt="모바일 풀스크린 커버 미리보기"
+                  class="h-full w-full object-cover"
+                />
+                <!-- Simulated Naver Blog Mobile Centered Overlay (Lower 56% Safe Zone) -->
+                <div class="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-6 text-center text-white">
+                  <p class="text-[10px] font-medium text-white/80">오늘 124 · 전체 185,420</p>
+                  <p class="mt-1 text-[22px] font-black tracking-tight">명지 SKY영수학원</p>
+                  <img
+                    src="/images/blog-profile-avatar.png"
+                    alt="프로필 아바타"
+                    class="mt-3 h-12 w-12 rounded-full border-2 border-white bg-white shadow-md"
+                  />
+                  <p class="mt-2 text-xs font-bold">명지 SKY영수학원 한T</p>
+                  <p class="text-[10px] text-white/75">교육·학문 · 명지국제신도시 영·수 원장 직강</p>
+                  <div class="mt-3.5 flex items-center gap-2">
+                    <span class="rounded-full bg-[#03c75a] px-4 py-1.5 text-[11px] font-extrabold text-white shadow-xs">+ 이웃추가</span>
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-black/40 text-[10px]">☎</span>
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-black/40 text-[10px]">📍</span>
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-black/40 text-[10px]">🌐</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Simulated Naver TalkTalk + NOTICE + Intro + 대표글 1:1 Carousel -->
+              <div class="space-y-3 p-3.5 text-left">
+                <div class="flex items-center justify-between rounded-xl bg-[#03c75a] px-3.5 py-2.5 text-[11px] font-extrabold text-white">
+                  <span>블로그 주인과 바로 대화해보세요</span>
+                  <span class="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">💬 톡톡하기</span>
+                </div>
+
+                <div class="rounded-2xl bg-white p-3.5 shadow-2xs">
+                  <span class="text-[10px] font-black tracking-wider text-sky-teal uppercase">NOTICE</span>
+                  <p class="mt-1 truncate text-xs font-bold text-sky-navy">
+                    [2027년 1월 개편] 중등 주 4회 직강 + 수요일 클리닉 &amp; 원비 동결
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-white p-3.5 shadow-2xs">
+                  <p class="text-[11px] font-extrabold text-sky-navy">대표글 · 인기글 (1:1 썸네일)</p>
+                  <div class="mt-2.5 grid grid-cols-2 gap-2">
+                    <img src="/images/blog-thumb-reform2027.png" alt="대표글 1" class="aspect-square w-full rounded-xl border border-sky-border object-cover" />
+                    <img src="/images/blog-thumb-notebooks.png" alt="대표글 2" class="aspect-square w-full rounded-xl border border-sky-border object-cover" />
+                  </div>
+                </div>
+
+                <div class="space-y-2 rounded-2xl bg-white p-3.5 shadow-2xs">
+                  <p class="text-center text-[10px] font-bold text-sky-blue">↓ 본문 하단 원클릭 CTA 버튼 (모바일 100% 작동) ↓</p>
+                  <img src="/images/blog-cta-homepage-pill.png" alt="공식 홈페이지 버튼" class="w-full rounded-lg" />
+                  <img src="/images/blog-cta-kakao-pill.png" alt="카카오톡 상담 버튼" class="w-full rounded-lg" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3-Minute Mobile Setup Guide + 8 Mobile Assets Grid -->
+          <div class="space-y-6 lg:col-span-7">
+            <div class="rounded-[24px] border-2 border-sky-blue/25 bg-sky-ice p-6">
+              <span class="inline-block rounded-full bg-sky-blue px-3 py-1 text-[11px] font-extrabold text-white">
+                모바일 네이버 블로그 3분 완성 순서
+              </span>
+              <ol class="mt-4 space-y-2.5 text-xs leading-relaxed text-sky-navy sm:text-sm">
+                <li><strong>1단계 (모바일 커버)</strong>: 네이버 블로그 앱 → 내 블로그 → 우측 상단 <code>···</code> → <strong>커버 이미지 변경</strong>에 아래 <code>blog-mobile-cover.png</code> 업로드 (하단 56%가 다크 안전영역이라 글씨가 절대 안 겹칩니다)</li>
+                <li><strong>2단계 (원형 프로필)</strong>: 프로필 사진에 <code>blog-profile-avatar.png</code> 등록 (50px 작은 원형에서도 <strong>SKY 영수학원</strong>이 선명하게 보입니다)</li>
+                <li><strong>3단계 (대표글 1:1 카드 4종)</strong>: 핵심 공지·성과 글 4편의 <strong>첫 번째(대표) 이미지</strong>로 아래 1:1 정사각 카드 4종을 넣으면, 우진토탈하우징처럼 모바일 <code>대표글</code> 캐러셀이 잡지 화보처럼 정렬됩니다</li>
+                <li><strong>4단계 (본문 하단 말풍선 CTA)</strong>: 포스팅 맨 아래에 <code>blog-cta-homepage-pill.png</code>와 <code>blog-cta-kakao-pill.png</code>를 넣고 링크를 걸면 PC·모바일 어디서든 클릭 한 번에 상담으로 연결됩니다</li>
+              </ol>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              {mobileAssets.map((asset) => (
+                <div class="sky-card-lift flex flex-col justify-between overflow-hidden rounded-[20px] border border-sky-border bg-white shadow-2xs">
+                  <div>
+                    <button
+                      type="button"
+                      data-lightbox-src={asset.path}
+                      data-lightbox-caption={`${asset.title} (${asset.size})`}
+                      class="sky-img-zoom-wrap group relative block w-full cursor-pointer overflow-hidden border-b border-sky-border bg-sky-ice"
+                    >
+                      <img
+                        src={asset.path}
+                        alt={asset.title}
+                        class="sky-img-zoom aspect-[16/10] w-full object-contain p-2"
+                      />
+                      <span class="absolute top-2 right-2 rounded-full bg-sky-dark/75 px-2 py-0.5 text-[10px] font-bold text-white group-hover:bg-sky-blue">
+                        확대
+                      </span>
+                    </button>
+                    <div class="p-3.5">
+                      <h3 class="text-xs font-extrabold text-sky-navy sm:text-sm">{asset.title}</h3>
+                      <p class="mt-0.5 text-[10px] font-bold text-sky-blue">{asset.size}</p>
+                      <p class="mt-1 text-[11px] leading-relaxed text-sky-muted">{asset.usage}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 border-t border-sky-border bg-sky-ice/50 px-3.5 py-2.5">
+                    <a
+                      href={asset.path}
+                      download
+                      class="flex-1 rounded-full bg-sky-blue py-1.5 text-center text-[11px] font-extrabold text-white transition-colors hover:bg-sky-royal"
+                    >
+                      PNG 다운로드
+                    </a>
+                    {asset.targetUrl && (
+                      <button
+                        type="button"
+                        data-copy-text={asset.targetUrl}
+                        data-copy-label="연결할 링크 URL이 복사되었습니다 ✓"
+                        class="cursor-pointer rounded-full border border-sky-border bg-white px-3 py-1.5 text-[11px] font-bold text-sky-navy hover:border-sky-blue hover:text-sky-blue"
+                      >
+                        연결 URL 복사
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Live PC Naver Blog Theme Preview -->
+      <section data-reveal>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold text-sky-blue uppercase">01. Live PC Theme Preview</span>
+            <h2 class="mt-1 text-2xl font-extrabold text-sky-navy">PC 네이버 블로그 적용 미리보기</h2>
           </div>
           <span class="rounded-full bg-sky-tint px-3 py-1 text-xs font-bold text-sky-navy">
             배경 스킨 + 상단 타이틀 + 프로필 + 사이드바 위젯 6종 조합

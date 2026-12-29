@@ -10,7 +10,7 @@ export interface BlogThemeColor {
 
 export interface BlogAssetItem {
   id: string;
-  group: 'theme' | 'widget';
+  group: 'theme' | 'widget' | 'mobile';
   title: string;
   size: string;
   path: string;
@@ -62,14 +62,81 @@ export const BLOG_THEME_COLORS: BlogThemeColor[] = [
 ];
 
 export const BLOG_ASSETS: BlogAssetItem[] = [
-  // Theme & Banner Assets (5)
+  // Mobile Woojin-Style Assets (8)
+  {
+    id: 'mobile-cover',
+    group: 'mobile',
+    title: '모바일 풀스크린 커버 (안전영역 적용)',
+    size: '750 × 1040 (375×520 비율)',
+    path: '/images/blog-mobile-cover.png',
+    usage: '네이버 블로그 앱 → 내 블로그 → 커버 변경 (하단 56% 다크 스크림으로 흰 글씨·프로필·이웃추가 버튼 완벽 가독성)',
+  },
+  {
+    id: 'profile-avatar',
+    group: 'mobile',
+    title: '원형 최적화 프로필 아바타',
+    size: '400 × 400 (모바일 50px 원형 대응)',
+    path: '/images/blog-profile-avatar.png',
+    usage: '블로그 앱·PC 프로필 사진 등록 (흰 배경 + 굵은 SKY 마크로 작은 원형에서도 선명)',
+  },
+  {
+    id: 'thumb-reform2027',
+    group: 'mobile',
+    title: '대표글 1:1 카드 ① 2027 중등 개편',
+    size: '800 × 800 (1:1 정사각)',
+    path: '/images/blog-thumb-reform2027.png',
+    usage: '2027 개편 공지글 대표 이미지(첫 사진)로 삽입 → 모바일 대표글 캐러셀에 깔끔하게 노출',
+  },
+  {
+    id: 'thumb-notebooks',
+    group: 'mobile',
+    title: '대표글 1:1 카드 ② 자체 제작 노트 실사',
+    size: '800 × 800 (1:1 정사각)',
+    path: '/images/blog-thumb-notebooks.png',
+    usage: '수요일 자기주도 개념·오답노트 포스팅 대표 이미지로 삽입',
+  },
+  {
+    id: 'thumb-results',
+    group: 'mobile',
+    title: '대표글 1:1 카드 ③ 부산남고 1등급·중2 94.42점',
+    size: '800 × 800 (1:1 정사각)',
+    path: '/images/blog-thumb-results.png',
+    usage: '성적 향상·합격 후기 포스팅 대표 이미지로 삽입',
+  },
+  {
+    id: 'thumb-consult',
+    group: 'mobile',
+    title: '대표글 1:1 카드 ④ 무료 수준 진단·시간표',
+    size: '800 × 800 (1:1 정사각)',
+    path: '/images/blog-thumb-consult.png',
+    usage: '무료 상담 안내·시간표 공지글 대표 이미지로 삽입',
+  },
+  {
+    id: 'cta-homepage-pill',
+    group: 'mobile',
+    title: '본문 하단 버튼 ① 공식 홈페이지·1분 진단',
+    size: '1000 × 161 (335×54 비율)',
+    path: '/images/blog-cta-homepage-pill.png',
+    usage: '포스팅 하단에 삽입 후 링크(https://sky-academy-myeongji.pages.dev/diagnosis) 연결 — PC·모바일 100% 클릭',
+    targetUrl: `${baseUrl}/diagnosis?utm_source=naver_blog&utm_medium=mobile_post_pill`,
+  },
+  {
+    id: 'cta-kakao-pill',
+    group: 'mobile',
+    title: '본문 하단 버튼 ② 카카오톡 1:1 상담 (말풍선형)',
+    size: '1000 × 161 (네이버 톡톡 동일 비율)',
+    path: '/images/blog-cta-kakao-pill.png',
+    usage: '네이버 톡톡 버튼 바로 아래에 삽입 후 상담 예약 링크 연결 — 우진토탈하우징 스타일 완성',
+    targetUrl: `${baseUrl}/#reservation?utm_source=naver_blog&utm_medium=mobile_kakao_pill`,
+  },
+  // PC Theme & Banner Assets (3)
   {
     id: 'bg-theme',
     group: 'theme',
-    title: '블로그 전체 배경 스킨',
+    title: 'PC 블로그 전체 배경 스킨',
     size: '1920 × 1080',
     path: '/images/blog-bg-theme.png',
-    usage: '관리 → 꾸미기 설정 → 세부 디자인 설정 → 스킨 배경 → 직접 등록 (반복 안 함 / 상단 고정)',
+    usage: 'PC 관리 → 꾸미기 설정 → 세부 디자인 설정 → 스킨 배경 → 직접 등록 (반복 안 함 / 상단 고정)',
   },
   {
     id: 'banner-top',
@@ -77,31 +144,15 @@ export const BLOG_ASSETS: BlogAssetItem[] = [
     title: 'PC 상단 타이틀 배너',
     size: '1200 × 360',
     path: '/images/blog-banner-top.png',
-    usage: '관리 → 꾸미기 설정 → 세부 디자인 설정 → 타이틀 → 직접 등록 (높이 300~360px)',
-  },
-  {
-    id: 'mobile-cover',
-    group: 'theme',
-    title: '모바일 앱 상단 커버',
-    size: '1080 × 600',
-    path: '/images/blog-mobile-cover.png',
-    usage: '네이버 블로그 앱 → 내 블로그 → 커버 이미지 변경에서 업로드',
-  },
-  {
-    id: 'profile-avatar',
-    group: 'theme',
-    title: '블로그 프로필 대표 이미지',
-    size: '400 × 400',
-    path: '/images/blog-profile-avatar.png',
-    usage: '관리 → 기본 설정 → 블로그 정보 → 프로필 이미지에 등록',
+    usage: 'PC 관리 → 꾸미기 설정 → 세부 디자인 설정 → 타이틀 → 직접 등록 (높이 300~360px)',
   },
   {
     id: 'footer-cta',
     group: 'theme',
-    title: '포스팅 하단 공통 CTA 배너',
+    title: 'PC·모바일 겸용 하단 와이드 CTA 배너',
     size: '860 × 240',
     path: '/images/blog-footer-cta.png',
-    usage: '모든 글 하단에 삽입 후 링크(https://sky-academy-myeongji.pages.dev/#reservation) 연결',
+    usage: '포스팅 하단 안내 배너로 삽입 후 예약 링크 연결',
     targetUrl: `${baseUrl}/#reservation?utm_source=naver_blog&utm_medium=post_footer`,
   },
   // Sidebar Widgets (6)
