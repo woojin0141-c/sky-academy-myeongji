@@ -42,7 +42,7 @@ const breadcrumbSchema = {
   <article class="bg-white py-14 sm:py-20">
     <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
       <!-- 2027년 1월 중등 개편 & 자체 제작 노트 쇼케이스 -->
-      <section class="mb-12 rounded-[24px] border-2 border-sky-blue/25 bg-sky-ice p-6 sm:p-8">
+      <section class="mb-12 rounded-[24px] border-2 border-sky-blue/25 bg-sky-ice p-6 sm:p-8" data-reveal>
         <div class="grid items-center gap-6 lg:grid-cols-12">
           <div class="lg:col-span-7">
             <span class="inline-block rounded-full bg-sky-blue px-3.5 py-1 text-xs font-extrabold text-white">
@@ -57,29 +57,51 @@ const breadcrumbSchema = {
             </p>
           </div>
           <div class="grid grid-cols-2 gap-3 lg:col-span-5">
-            <img
-              src="/images/notebook-covers.webp"
-              alt="SKY영수학원 자체 제작 중등 수학 개념정리노트와 오답노트 표지"
-              width="1600"
-              height="1200"
-              loading="lazy"
-              class="aspect-[4/3] w-full rounded-2xl border border-sky-border object-cover"
-            />
-            <img
-              src="/images/error-note-inside.webp"
-              alt="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
-              width="1600"
-              height="1200"
-              loading="lazy"
-              class="aspect-[4/3] w-full rounded-2xl border border-sky-border object-cover"
-            />
+            <button
+              type="button"
+              data-lightbox-src="/images/notebook-covers.webp"
+              data-lightbox-caption="SKY영수학원 자체 제작 중등 수학 개념정리노트 & 3단계 오답노트 표지"
+              class="sky-img-zoom-wrap group relative cursor-pointer overflow-hidden rounded-2xl border border-sky-border text-left transition-colors hover:border-sky-blue"
+              aria-label="개념정리노트와 오답노트 표지 크게 보기"
+            >
+              <img
+                src="/images/notebook-covers.webp"
+                alt="SKY영수학원 자체 제작 중등 수학 개념정리노트와 오답노트 표지"
+                width="1600"
+                height="1200"
+                loading="lazy"
+                class="sky-img-zoom aspect-[4/3] w-full object-cover"
+              />
+              <span class="absolute right-2 bottom-2 rounded-full bg-sky-dark/75 px-2.5 py-0.5 text-[10px] font-bold text-white group-hover:bg-sky-blue">
+                확대 +
+              </span>
+            </button>
+            <button
+              type="button"
+              data-lightbox-src="/images/error-note-inside.webp"
+              data-lightbox-caption="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
+              class="sky-img-zoom-wrap group relative cursor-pointer overflow-hidden rounded-2xl border border-sky-border text-left transition-colors hover:border-sky-blue"
+              aria-label="실제 3단계 오답노트 크게 보기"
+            >
+              <img
+                src="/images/error-note-inside.webp"
+                alt="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
+                width="1600"
+                height="1200"
+                loading="lazy"
+                class="sky-img-zoom aspect-[4/3] w-full object-cover"
+              />
+              <span class="absolute right-2 bottom-2 rounded-full bg-sky-dark/75 px-2.5 py-0.5 text-[10px] font-bold text-white group-hover:bg-sky-blue">
+                확대 +
+              </span>
+            </button>
           </div>
         </div>
       </section>
 
       <!-- 과목별 핵심 교육 시스템 -->
       <section class="grid gap-6 md:grid-cols-2">
-        <div class="overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs">
+        <div class="sky-card-lift overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs" data-reveal="left">
           <div class="bg-sky-royal px-7 py-4 text-white">
             <p class="text-[11px] font-bold tracking-wider text-sky-pill uppercase">Mathematics · 5-Step Mastery</p>
             <h2 class="mt-1 text-xl font-extrabold">수학 원장(한T) 직강 5단계 루틴</h2>
@@ -98,7 +120,7 @@ const breadcrumbSchema = {
           </div>
         </div>
 
-        <div class="overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs">
+        <div class="sky-card-lift overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs" data-reveal="right" data-reveal-delay="1">
           <div class="bg-sky-indigo px-7 py-4 text-white">
             <p class="text-[11px] font-bold tracking-wider text-sky-pill uppercase">English · 5-Skill Balance</p>
             <h2 class="mt-1 text-xl font-extrabold">영어 원장 직강 5기능 완성 프로그램</h2>
@@ -119,7 +141,7 @@ const breadcrumbSchema = {
       </section>
 
       <!-- 학년별 정규 시간표 및 월 원비 표 -->
-      <section class="mt-14">
+      <section class="mt-14" data-reveal>
         <h2 class="text-2xl font-extrabold text-sky-navy">학년별 정규 시간표 및 월 원비표</h2>
         <p class="mt-1.5 text-xs text-sky-muted">
           {academy.registrationNumber} · 영어·수학 단과 또는 동시 수강 선택 가능
@@ -139,7 +161,7 @@ const breadcrumbSchema = {
             </thead>
             <tbody class="divide-y divide-sky-border">
               {academy.curriculumTable.map((row) => (
-                <tr class="hover:bg-sky-ice/60">
+                <tr class="transition-colors hover:bg-sky-ice/60">
                   <th scope="row" class="px-5 py-5 align-top font-extrabold text-sky-navy">{row.division}</th>
                   <td class="px-5 py-5 align-top text-xs leading-[1.8] font-medium text-sky-ink">{row.schedule}</td>
                   <td class="px-5 py-5 align-top text-xs leading-[1.8] text-sky-muted">{row.mathFocus}</td>
@@ -170,8 +192,12 @@ const breadcrumbSchema = {
             title: '자습실 · 주간 평가 · 경시대회',
             body: '시험 기간 주말 오전 09:30부터 학원 자습실을 개방하며, 매주 주간·수요일 모의평가와 주기적인 SKY경시대회로 자기주도 학습 동기를 높입니다.',
           },
-        ].map((card) => (
-          <div class="rounded-[20px] border border-sky-border bg-sky-ice/70 p-6">
+        ].map((card, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(idx + 1)}
+            class="sky-card-lift rounded-[20px] border border-sky-border bg-sky-ice/70 p-6"
+          >
             <span class="rounded-full bg-white px-3 py-1 text-[10px] font-extrabold text-sky-blue ring-1 ring-sky-border">{card.badge}</span>
             <h3 class="mt-3 text-base font-extrabold text-sky-navy">{card.title}</h3>
             <p class="mt-2 text-xs leading-[1.8] text-sky-muted">{card.body}</p>
@@ -182,19 +208,19 @@ const breadcrumbSchema = {
       <div class="mt-14 flex flex-wrap items-center gap-3 border-t border-sky-border pt-8">
         <a
           href="/diagnosis"
-          class="rounded-full bg-sky-blue px-7 py-3.5 text-xs font-extrabold text-white shadow-sm hover:bg-sky-royal"
+          class="sky-cta-shimmer rounded-full bg-sky-blue px-7 py-3.5 text-xs font-extrabold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sky-royal"
         >
           1분 맞춤 반 추천 받기 &rarr;
         </a>
         <a
           href="/#reservation"
-          class="rounded-full border border-sky-navy bg-white px-7 py-3.5 text-xs font-extrabold text-sky-navy hover:bg-sky-tint"
+          class="rounded-full border border-sky-navy bg-white px-7 py-3.5 text-xs font-extrabold text-sky-navy transition-colors hover:bg-sky-tint"
         >
           무료 학습 상담 예약
         </a>
         <a
           href={`tel:${academy.phone}`}
-          class="rounded-full border border-sky-border bg-sky-ice px-6 py-3.5 text-xs font-bold text-sky-navy hover:border-sky-blue"
+          class="rounded-full border border-sky-border bg-sky-ice px-6 py-3.5 text-xs font-bold text-sky-navy transition-colors hover:border-sky-blue"
         >
           전화 문의 ({academy.phone})
         </a>

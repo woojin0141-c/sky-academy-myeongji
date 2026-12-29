@@ -108,7 +108,7 @@ const educationalOrgSchema = {
     '명호고 대저고 명지고 오션중 내신 대비',
     '명지초 신명초 명원초 명일초 초5·6 예비중1 영수 완성반',
     '2022 개정 교육과정 공통수학 1·2 대수 기하 5등급제 내신',
-    '주 5일 매일 90분 수업 및 1:1 오답노트 밀착 보충',
+    '2027 중등 주 4회 직강 + 수요일 자체 제작 개념정리·3단계 오답노트 클리닉 및 9년 연속 원비 동결',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -173,7 +173,7 @@ const processHowToSchema = {
   '@type': 'HowTo',
   name: `${academy.name} 무료 학습 상담 및 원장 직강 수업 진행 절차`,
   description:
-    '부산 명지국제신도시 SKY영수학원의 30~40분 무료 학습 수준 진단 상담부터 1:1 반 배정, 주 5일 원장 직강 및 학교별 내신 완성까지의 6단계 안내입니다.',
+    '부산 명지국제신도시 SKY영수학원의 30~40분 무료 학습 수준 진단 상담부터 1:1 반 배정, 주 4회 원장 직강 + 수요일 자기주도 노트 클리닉 및 학교별 내신 완성까지의 6단계 안내입니다.',
   step: academy.process.map((p, idx) => ({
     '@type': 'HowToStep',
     position: idx + 1,
@@ -293,6 +293,7 @@ const navItems = [
   </head>
 
   <body id="top" class="bg-sky-white text-sky-ink antialiased selection:bg-sky-blue selection:text-white">
+    <div id="sky-scroll-progress" class="sky-scroll-progress" aria-hidden="true"></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-sky-blue focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -339,12 +340,12 @@ const navItems = [
         </div>
 
         <!-- Center Brand Logo -->
-        <a href="/" class="flex items-center gap-2.5">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-blue via-sky-royal to-sky-teal text-[12px] font-black tracking-tight text-white shadow-xs sm:h-10 sm:w-10">
+        <a href="/" class="group flex items-center gap-2.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-blue via-sky-royal to-sky-teal text-[12px] font-black tracking-tight text-white shadow-xs transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10">
             SKY
           </span>
           <div class="leading-tight">
-            <span class="block text-[18px] font-extrabold tracking-[-0.03em] text-sky-navy sm:text-[21px]">
+            <span class="block text-[18px] font-extrabold tracking-[-0.03em] text-sky-navy transition-colors group-hover:text-sky-blue sm:text-[21px]">
               SKY영수학원
             </span>
             <span class="hidden text-[11px] font-medium text-sky-muted sm:block">
@@ -356,27 +357,27 @@ const navItems = [
         <!-- Right Icon-Above-Label Utilities (Desktop — Etoos247 signature) -->
         <div class="hidden items-center gap-6 lg:flex">
           <a href="/#location" class="group flex flex-col items-center gap-1 text-sky-muted transition-colors hover:text-sky-blue">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1 1 12 0c0 4.627-6 10-6 10Z" />
               <circle cx="12" cy="11" r="2.2" />
             </svg>
             <span class="text-[11px] font-medium">오시는길</span>
           </a>
           <a href="/diagnosis" class="group flex flex-col items-center gap-1 text-sky-muted transition-colors hover:text-sky-blue">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" />
             </svg>
             <span class="text-[11px] font-medium">맞춤진단</span>
           </a>
           <a href="/curriculum" class="group flex flex-col items-center gap-1 text-sky-muted transition-colors hover:text-sky-blue">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="4" width="18" height="17" rx="2" />
               <path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18" />
             </svg>
             <span class="text-[11px] font-medium">시간표·원비</span>
           </a>
           <a href={`tel:${academy.phone}`} class="group flex flex-col items-center gap-1 text-sky-blue">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+            <svg class="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .948.684l1.498 4.493a1 1 0 0 1-.502 1.21l-2.257 1.13a11.042 11.042 0 0 0 5.516 5.516l1.13-2.257a1 1 0 0 1 1.21-.502l4.493 1.498a1 1 0 0 1 .684.949V19a2 2 0 0 1-2 2h-1C9.716 21 3 14.284 3 6V5Z" />
             </svg>
             <span class="text-[11px] font-bold">{academy.phone}</span>
@@ -387,7 +388,7 @@ const navItems = [
         <div class="flex shrink-0 items-center gap-2 lg:hidden">
           <a
             href="/#reservation"
-            class="rounded-full bg-sky-blue px-3.5 py-2 text-xs font-bold text-white shadow-xs active:opacity-90"
+            class="sky-cta-shimmer rounded-full bg-sky-blue px-3.5 py-2 text-xs font-bold text-white shadow-xs active:opacity-90"
           >
             무료상담
           </a>
@@ -435,20 +436,26 @@ const navItems = [
       <div class="hidden border-t border-[#edf2f8] bg-white lg:block">
         <div class="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-6">
           <nav aria-label="주요 메뉴" class="flex items-center gap-10">
-            {navItems.map((item) => (
-              <a
-                href={item.href}
-                class="text-[15px] font-bold text-sky-ink transition-colors hover:text-sky-blue"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isCurrent =
+                !item.href.startsWith('/#') &&
+                (normalizedPath === item.href || normalizedPath.startsWith(`${item.href}/`));
+              return (
+                <a
+                  href={item.href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class="sky-nav-link text-[15px] font-bold text-sky-ink transition-colors hover:text-sky-blue"
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
           <a
             href="/#reservation"
-            class="inline-flex items-center gap-2 rounded-full bg-sky-tint px-4 py-1.5 text-[13px] font-bold text-sky-navy transition-colors hover:bg-sky-pill"
+            class="inline-flex items-center gap-2 rounded-full bg-sky-tint px-4 py-1.5 text-[13px] font-bold text-sky-navy transition-all hover:bg-sky-pill"
           >
-            <span class="h-2 w-2 rounded-full bg-sky-teal"></span>
+            <span class="sky-pulse-dot h-2 w-2 rounded-full bg-sky-teal"></span>
             <span>초5·6 예비중 · 중·고등 신입생</span>
             <span class="text-sky-blue">상시 모집</span>
           </a>
@@ -460,10 +467,10 @@ const navItems = [
       <slot />
     </main>
 
-    <!-- Desktop Right Floating Quick-Menu (xl+ only to guarantee zero overlap) -->
+    <!-- Desktop Right Floating Quick-Menu (2xl+ only to guarantee zero overlap with 1200px container) -->
     <aside
       aria-label="빠른 메뉴"
-      class="fixed right-5 bottom-8 z-40 hidden flex-col items-center gap-2.5 xl:flex"
+      class="fixed right-5 bottom-8 z-40 hidden flex-col items-center gap-2.5 2xl:flex"
     >
       <a
         href="/#reservation"
@@ -622,6 +629,47 @@ const navItems = [
       </div>
     )}
 
+    <!-- Global Accessible Lightbox Modal (for Real Notebook & Classroom Photos) -->
+    <div
+      id="sky-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="사진 크게 보기"
+      class="fixed inset-0 z-70 hidden items-center justify-center bg-sky-dark/85 p-4 backdrop-blur-xs sm:p-8"
+    >
+      <div class="sky-lightbox-panel relative w-full max-w-4xl overflow-hidden rounded-[24px] bg-white shadow-2xl">
+        <div class="flex items-center justify-between border-b border-sky-border px-5 py-3.5 sm:px-6">
+          <p id="sky-lightbox-caption" class="truncate pr-4 text-xs font-extrabold text-sky-navy sm:text-sm"></p>
+          <button
+            type="button"
+            id="sky-lightbox-close"
+            aria-label="닫기"
+            class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-sky-ice text-sky-navy transition-colors hover:bg-sky-blue hover:text-white"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="bg-sky-ice p-3 sm:p-5">
+          <img
+            id="sky-lightbox-img"
+            src=""
+            alt=""
+            class="mx-auto max-h-[75vh] w-auto rounded-2xl object-contain shadow-sm"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div
+      id="sky-toast"
+      role="status"
+      aria-live="polite"
+      class="sky-toast rounded-full bg-sky-navy px-5 py-2.5 text-xs font-bold text-white shadow-xl"
+    ></div>
+
     <script is:inline>
       (() => {
         const menu = document.getElementById('mobile-nav-menu');
@@ -663,6 +711,103 @@ const navItems = [
           faq.addEventListener('toggle', syncFaq);
         });
 
+        // Top scroll progress bar
+        const progressBar = document.getElementById('sky-scroll-progress');
+        let scrollTicking = false;
+        const updateScrollProgress = () => {
+          scrollTicking = false;
+          if (!progressBar) return;
+          const doc = document.documentElement;
+          const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        };
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!scrollTicking) {
+              scrollTicking = true;
+              window.requestAnimationFrame(updateScrollProgress);
+            }
+          },
+          { passive: true }
+        );
+        updateScrollProgress();
+
+        // Global Toast helper
+        const toastEl = document.getElementById('sky-toast');
+        let toastTimer = null;
+        window.skyShowToast = (msg) => {
+          if (!toastEl || !msg) return;
+          toastEl.textContent = msg;
+          toastEl.classList.add('is-visible');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('is-visible');
+          }, 2400);
+        };
+
+        // One-click copy buttons ([data-copy-text])
+        document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy-text') || '';
+            const label = btn.getAttribute('data-copy-label') || '클립보드에 복사되었습니다 ✓';
+            if (!text) return;
+            try {
+              await navigator.clipboard.writeText(text);
+              window.skyShowToast(label);
+            } catch {
+              window.skyShowToast(text);
+            }
+          });
+        });
+
+        // Accessible Image Lightbox ([data-lightbox-src])
+        const lightbox = document.getElementById('sky-lightbox');
+        const lightboxImg = document.getElementById('sky-lightbox-img');
+        const lightboxCaption = document.getElementById('sky-lightbox-caption');
+        const lightboxClose = document.getElementById('sky-lightbox-close');
+        let lastFocusedTrigger = null;
+
+        const closeLightbox = () => {
+          if (!lightbox) return;
+          lightbox.classList.add('hidden');
+          lightbox.classList.remove('flex');
+          document.body.style.overflow = '';
+          if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+            lastFocusedTrigger.focus();
+          }
+        };
+
+        document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            if (!lightbox || !lightboxImg) return;
+            lastFocusedTrigger = trigger;
+            const src = trigger.getAttribute('data-lightbox-src') || '';
+            const caption = trigger.getAttribute('data-lightbox-caption') || '';
+            const alt = trigger.getAttribute('data-lightbox-alt') || caption;
+            lightboxImg.setAttribute('src', src);
+            lightboxImg.setAttribute('alt', alt);
+            if (lightboxCaption) lightboxCaption.textContent = caption;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (lightboxClose) lightboxClose.focus();
+          });
+        });
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+            closeLightbox();
+          }
+        });
+
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reducedMotion && 'IntersectionObserver' in window) {
           const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -692,6 +837,46 @@ const navItems = [
               revealObserver.observe(el);
             }
           });
+
+          // Smooth Count-Up Animation for key metrics ([data-count-to])
+          const countEls = Array.from(document.querySelectorAll('[data-count-to]'));
+          if (countEls.length > 0) {
+            const animateCount = (el) => {
+              const target = parseFloat(el.getAttribute('data-count-to') || '0');
+              const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+              const prefix = el.getAttribute('data-count-prefix') || '';
+              const suffix = el.getAttribute('data-count-suffix') || '';
+              if (!Number.isFinite(target)) return;
+              const duration = 900;
+              const startTime = performance.now();
+              const tick = (now) => {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = target * eased;
+                el.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+                if (progress < 1) {
+                  window.requestAnimationFrame(tick);
+                } else {
+                  el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+                }
+              };
+              window.requestAnimationFrame(tick);
+            };
+
+            const countObserver = new IntersectionObserver(
+              (entries, obs) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    obs.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.35 }
+            );
+
+            countEls.forEach((el) => countObserver.observe(el));
+          }
         }
 
         // 유입 경로 경량 기록

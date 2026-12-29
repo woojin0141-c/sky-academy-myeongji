@@ -33,12 +33,14 @@ const targetSchools = academy.targetSchools ?? [];
        1. ETOOS247-STYLE SKY-BLUE HERO BANNER + ROUTE WIDGET
        ========================================================= -->
   <section class="sky-hero-bg overflow-hidden border-b border-sky-border">
+    <div class="sky-hero-orb sky-hero-orb-1" aria-hidden="true"></div>
+    <div class="sky-hero-orb sky-hero-orb-2" aria-hidden="true"></div>
     <div class="sky-hero-grid">
-      <div class="mx-auto max-w-[1200px] px-5 py-12 sm:px-6 sm:py-16 lg:py-20">
+      <div class="relative z-10 mx-auto max-w-[1200px] px-5 py-12 sm:px-6 sm:py-16 lg:py-20">
         <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <!-- Left: Hero Display Copy -->
           <div class="lg:col-span-7">
-            <div class="inline-flex flex-wrap items-center gap-2.5">
+            <div class="sky-hero-enter inline-flex flex-wrap items-center gap-2.5">
               <!-- 2027 with glossy 3D blue map-pin replacing 0 -->
               <span class="inline-flex items-center text-[34px] leading-none font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(12,121,252,0.28)] sm:text-[42px]">
                 <span>2</span>
@@ -60,16 +62,16 @@ const targetSchools = academy.targetSchools ?? [];
               </span>
             </div>
 
-            <h1 class="mt-4 text-[34px] leading-[1.16] font-black tracking-[-0.035em] text-sky-navy sm:text-[48px] lg:text-[56px]">
+            <h1 class="sky-hero-enter sky-hero-delay-1 mt-4 text-[34px] leading-[1.16] font-black tracking-[-0.035em] text-sky-navy sm:text-[48px] lg:text-[56px]">
               명지 SKY 영·수 직강반
             </h1>
-            <p class="mt-3.5 text-base font-semibold text-[#1f3b64] sm:text-xl">
+            <p class="sky-hero-enter sky-hero-delay-2 mt-3.5 text-base font-semibold text-[#1f3b64] sm:text-xl">
               내신 1등급과 목표 대학으로 가는 학습 경로를 재탐색합니다.
             </p>
 
-            <div class="mt-5 flex flex-wrap gap-2">
+            <div class="sky-hero-enter sky-hero-delay-3 mt-5 flex flex-wrap gap-2">
               {['#2027 중등 주4회+수요일 클리닉', '#9년 연속 원비 동결', '#명지중·경일중 분반', '#부산남고·경일고 1등급'].map((tag) => (
-                <span class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-xs font-bold text-sky-navy backdrop-blur-xs">
+                <span class="rounded-full border border-white/80 bg-white/80 px-3 py-1 text-xs font-bold text-sky-navy shadow-2xs backdrop-blur-xs transition-transform duration-200 hover:-translate-y-0.5 hover:bg-white">
                   {tag}
                 </span>
               ))}
@@ -77,8 +79,11 @@ const targetSchools = academy.targetSchools ?? [];
           </div>
 
           <!-- Right: Etoos247 Signature Route-Finder Card (출발 → 도착) -->
-          <div class="lg:col-span-5">
-            <div class="relative mx-auto max-w-[440px] rounded-[24px] bg-white p-4 shadow-[0_18px_45px_rgba(3,40,95,0.14)] ring-1 ring-white/80 sm:p-5">
+          <div class="sky-hero-enter sky-hero-delay-2 lg:col-span-5">
+            <div
+              id="hero-route-card"
+              class="relative mx-auto max-w-[440px] rounded-[24px] bg-white/95 p-4 shadow-[0_20px_50px_rgba(3,40,95,0.15)] ring-1 ring-white/90 backdrop-blur-xs transition-shadow duration-300 hover:shadow-[0_26px_60px_rgba(12,121,252,0.2)] sm:p-5"
+            >
               <!-- 출발 row -->
               <div class="flex items-center gap-3.5 rounded-[16px] bg-sky-ice px-4 py-3.5 sm:px-5 sm:py-4">
                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-sky-blue bg-white">
@@ -86,7 +91,7 @@ const targetSchools = academy.targetSchools ?? [];
                 </span>
                 <span class="shrink-0 text-xs font-bold text-sky-muted sm:text-sm">출발</span>
                 <span id="hero-route-start" class="truncate text-base font-bold text-sky-ink sm:text-lg">
-                  지금의 나 · 명지국제신도시
+                  부산남고·경일고 재학생
                 </span>
               </div>
 
@@ -96,9 +101,9 @@ const targetSchools = academy.targetSchools ?? [];
                 id="hero-route-cycle"
                 aria-label="학년별 학습 경로 전환"
                 title="클릭하여 학년별 목표 경로 보기"
-                class="absolute top-[74px] right-7 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-sky-border bg-white text-sky-navy shadow-md transition-transform hover:scale-105 hover:border-sky-blue hover:text-sky-blue sm:top-[82px]"
+                class="absolute top-[74px] right-7 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-sky-border bg-white text-sky-navy shadow-md transition-all duration-300 hover:scale-110 hover:border-sky-blue hover:text-sky-blue sm:top-[82px]"
               >
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <svg class="h-4 w-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
                 </svg>
               </button>
@@ -128,9 +133,9 @@ const targetSchools = academy.targetSchools ?? [];
                       data-start={item.start}
                       data-end={item.end}
                       class:list={[
-                        'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors',
+                        'cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold transition-all',
                         idx === 2
-                          ? 'bg-sky-navy text-white'
+                          ? 'bg-sky-navy text-white shadow-2xs'
                           : 'bg-sky-ice text-sky-muted hover:bg-sky-tint hover:text-sky-navy',
                       ]}
                     >
@@ -138,8 +143,8 @@ const targetSchools = academy.targetSchools ?? [];
                     </button>
                   ))}
                 </div>
-                <a href="/diagnosis" class="text-[11px] font-bold text-sky-blue hover:underline">
-                  맞춤 반 찾기 &rarr;
+                <a href="/diagnosis" class="group text-[11px] font-bold text-sky-blue hover:underline">
+                  맞춤 반 찾기 <span class="studio-arrow">&rarr;</span>
                 </a>
               </div>
             </div>
@@ -152,35 +157,49 @@ const targetSchools = academy.targetSchools ?? [];
   <!-- =========================================================
        2. ETOOS247-STYLE STICKY DARK TAB BAR + ROYAL BLUE CTA
        ========================================================= -->
-  <div class="sticky top-0 z-30 bg-sky-dark text-white shadow-md">
+  <div class="sticky top-0 z-30 bg-sky-dark/95 text-white shadow-md backdrop-blur-md">
     <div class="mx-auto flex max-w-[1200px] items-stretch justify-between">
       <nav aria-label="페이지 섹션 바로가기" class="flex flex-1 items-stretch overflow-x-auto">
         {[
-          { href: '#intro', label: '프롤로그 · 성과', active: true },
-          { href: '#system', label: 'SKY 관리시스템', active: false },
-          { href: '#tuition', label: '모집요강 · 원비', active: false },
-          { href: '#faq', label: 'FAQ · 오시는길', active: false },
+          { href: '#intro', sectionId: 'intro', label: '프롤로그 · 성과', active: true },
+          { href: '#system', sectionId: 'system', label: 'SKY 관리시스템', active: false },
+          { href: '#tuition', sectionId: 'tuition', label: '모집요강 · 원비', active: false },
+          { href: '#faq', sectionId: 'faq', label: 'FAQ · 오시는길', active: false },
         ].map((tab) => (
           <a
             href={tab.href}
             data-sticky-tab
+            data-section-target={tab.sectionId}
             class:list={[
               'relative flex flex-1 shrink-0 items-center justify-center whitespace-nowrap border-r border-white/10 px-4 py-4 text-xs font-bold transition-colors sm:px-6 sm:py-5 sm:text-[15px]',
               tab.active
-                ? 'bg-white/5 text-white'
+                ? 'bg-white/8 text-white'
                 : 'text-white/70 hover:bg-white/5 hover:text-white',
             ]}
           >
             <span>{tab.label}</span>
-            {tab.active && (
-              <span class="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-sky-blue" aria-hidden="true"></span>
-            )}
+            <span
+              data-sticky-dot
+              class:list={[
+                'ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-sky-blue transition-opacity duration-200',
+                tab.active ? 'opacity-100' : 'opacity-0',
+              ]}
+              aria-hidden="true"
+            ></span>
+            <span
+              data-sticky-bar
+              class:list={[
+                'absolute inset-x-0 bottom-0 h-[3px] bg-sky-blue transition-transform duration-300',
+                tab.active ? 'scale-x-100' : 'scale-x-0',
+              ]}
+              aria-hidden="true"
+            ></span>
           </a>
         ))}
       </nav>
       <a
         href="#reservation"
-        class="flex shrink-0 items-center justify-center bg-sky-blue px-5 text-xs font-extrabold tracking-tight text-white transition-colors hover:bg-sky-royal sm:px-9 sm:text-[16px]"
+        class="sky-cta-shimmer flex shrink-0 items-center justify-center bg-sky-blue px-5 text-xs font-extrabold tracking-tight text-white transition-colors hover:bg-sky-royal sm:px-9 sm:text-[16px]"
       >
         무료 상담 예약
       </a>
@@ -197,7 +216,7 @@ const targetSchools = academy.targetSchools ?? [];
           PROLOGUE · WHY SKY ACADEMY
         </span>
         <h2 class="mt-5 text-[28px] leading-[1.3] font-extrabold tracking-[-0.035em] text-sky-ink sm:text-[42px]">
-          강사 교체 없는 8년,<br />
+          강사 교체 없는 9년,<br />
           <span class="text-sky-blue">영·수 원장 직강</span>이 필요한 이유!
         </h2>
         <p class="mx-auto mt-4 max-w-2xl text-sm leading-[1.85] text-sky-muted sm:text-base">
@@ -206,9 +225,15 @@ const targetSchools = academy.targetSchools ?? [];
         </p>
       </div>
 
-      <!-- Classroom Showcase Frame (Etoos Video-Frame Composition) -->
-      <div class="mx-auto mt-10 max-w-[920px] overflow-hidden rounded-[24px] border border-sky-border bg-sky-dark shadow-[0_20px_50px_rgba(3,40,95,0.12)]" data-reveal>
-        <div class="relative">
+      <!-- Classroom Showcase Frame (Etoos Video-Frame Composition + Lightbox) -->
+      <div class="sky-img-zoom-wrap mx-auto mt-10 max-w-[920px] overflow-hidden rounded-[24px] border border-sky-border bg-sky-dark shadow-[0_20px_50px_rgba(3,40,95,0.12)]" data-reveal="scale">
+        <button
+          type="button"
+          data-lightbox-src="/images/hero-classroom.webp"
+          data-lightbox-caption="명지국제신도시 모아진빌딩 8층 SKY영수학원 원장 직강 강의실"
+          class="group relative block w-full cursor-pointer text-left"
+          aria-label="강의실 사진 크게 보기"
+        >
           <img
             src="/images/hero-classroom.webp"
             alt="명지국제신도시 모아진빌딩 8층 SKY영수학원 원장 직강 강의실"
@@ -216,8 +241,11 @@ const targetSchools = academy.targetSchools ?? [];
             height="900"
             loading="eager"
             decoding="async"
-            class="aspect-[16/9] w-full object-cover"
+            class="sky-img-zoom aspect-[16/9] w-full object-cover"
           />
+          <span class="absolute top-4 right-4 rounded-full bg-sky-dark/70 px-3 py-1.5 text-[11px] font-bold text-white opacity-90 backdrop-blur-xs transition-opacity group-hover:bg-sky-blue group-hover:opacity-100">
+            사진 크게 보기 &#128269;
+          </span>
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sky-navy/95 via-sky-navy/65 to-transparent px-6 pt-16 pb-6 text-white sm:px-9 sm:pb-8">
             <p class="text-xs font-bold tracking-wider text-sky-pill uppercase">
               SKY영수학원 교육 원칙 · {academy.registrationNumber}
@@ -226,65 +254,142 @@ const targetSchools = academy.targetSchools ?? [];
               “{academy.motto}”
             </p>
           </div>
-        </div>
+        </button>
       </div>
 
-      <!-- 4 Key Proof Pills -->
-      <div class="mx-auto mt-8 grid max-w-[920px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" data-reveal>
+      <!-- 4 Key Proof Pills with Count-Up Animation -->
+      <div class="mx-auto mt-8 grid max-w-[920px] grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {[
-          { k: 'SINCE 2018', v: '9년째 원장 직강', sub: '강사 교체 없음 · 고3까지' },
-          { k: '2027 REFORM', v: '주 4회+수요일 클리닉', sub: '자체 제작 개념·오답노트' },
-          { k: 'PROVEN SCORE', v: '중2 평균 94.42점', sub: '부산남고1 1등급 · 서울대' },
-          { k: 'TUITION FREEZE', v: '9년 연속 동결', sub: '2027년 추가 인상 없음' },
-        ].map((stat) => (
-          <div class="rounded-[18px] border border-sky-border bg-sky-ice p-4 text-center sm:p-5">
+          { k: 'SINCE 2018', v: '9년째 원장 직강', sub: '강사 교체 없음 · 고3까지', countTo: 9, decimals: 0, prefix: '', suffix: '년째 원장 직강' },
+          { k: '2027 REFORM', v: '주 4회+수요일 클리닉', sub: '자체 제작 개념·오답노트', countTo: 4, decimals: 0, prefix: '주 ', suffix: '회+수요일 클리닉' },
+          { k: 'PROVEN SCORE', v: '중2 평균 94.42점', sub: '부산남고1 1등급 · 서울대', countTo: 94.42, decimals: 2, prefix: '평균 ', suffix: '점' },
+          { k: 'TUITION FREEZE', v: '9년 연속 동결', sub: '2027년 추가 인상 없음', countTo: 9, decimals: 0, prefix: '', suffix: '년 연속 동결' },
+        ].map((stat, idx) => (
+          <div
+            data-reveal
+            data-reveal-delay={String(idx + 1)}
+            class="sky-card-lift rounded-[18px] border border-sky-border bg-sky-ice p-4 text-center sm:p-5"
+          >
             <p class="text-[10px] font-extrabold tracking-[0.12em] text-sky-blue uppercase">{stat.k}</p>
-            <p class="mt-1.5 text-lg font-black text-sky-navy sm:text-xl">{stat.v}</p>
+            <p
+              class="mt-1.5 text-lg font-black text-sky-navy sm:text-xl"
+              data-count-to={stat.countTo}
+              data-count-decimals={stat.decimals}
+              data-count-prefix={stat.prefix}
+              data-count-suffix={stat.suffix}
+            >
+              {stat.v}
+            </p>
             <p class="mt-1 text-[11px] text-sky-muted">{stat.sub}</p>
           </div>
         ))}
       </div>
 
-      <!-- 2027 중등 수업 개편 핵심 요약 바 (월·화·수·목·금 주간 루틴) -->
+      <!-- 2027 중등 수업 개편 인터랙티브 주간 루틴 (월·화·수·목·금) -->
       <div class="mx-auto mt-10 max-w-[920px] overflow-hidden rounded-[24px] border-2 border-sky-blue/25 bg-sky-ice p-6 sm:p-8" data-reveal>
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="inline-block rounded-full bg-sky-blue px-3 py-1 text-[11px] font-extrabold text-white">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-blue px-3 py-1 text-[11px] font-extrabold text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-pill"></span>
               2027년 1월 중등 개편
             </span>
             <h3 class="mt-2 text-lg font-extrabold text-sky-navy sm:text-xl">
               주 4회(월·화·목·금) 직강 + 수요일 자기주도 클리닉 · 원비 9년 연속 동결
             </h3>
           </div>
-          <a href="/results/2027-middle-school-curriculum-reform" class="text-xs font-extrabold text-sky-blue hover:underline">
-            공식 개편 안내 전문 &rarr;
+          <a href="/results/2027-middle-school-curriculum-reform" class="group text-xs font-extrabold text-sky-blue hover:underline">
+            공식 개편 안내 전문 <span class="studio-arrow">&rarr;</span>
           </a>
         </div>
-        <div class="mt-5 grid grid-cols-5 gap-2 text-center">
+
+        <div class="mt-5 grid grid-cols-5 gap-2 text-center" role="tablist" aria-label="요일별 학습 루틴 선택">
           {[
-            { day: '월', tag: '원장 직강', desc: '영·수 3시간', special: false },
-            { day: '화', tag: '원장 직강', desc: '영·수 3시간', special: false },
-            { day: '수', tag: '자기주도', desc: '개념·오답노트', special: true },
-            { day: '목', tag: '원장 검수', desc: '영·수 3시간', special: false },
-            { day: '금', tag: '주간 완성', desc: '영·수 3시간', special: false },
+            {
+              day: '월',
+              tag: '원장 직강',
+              desc: '영·수 3시간',
+              special: false,
+              title: '월요일 · 영·수 원장 직강 (1일 3시간)',
+              detail: '수학 선행 개념 진도 + 영어 문법 핵심 정리 및 매일 개인별 단어 테스트를 원장 직강으로 완결합니다.',
+            },
+            {
+              day: '화',
+              tag: '원장 직강',
+              desc: '영·수 3시간',
+              special: false,
+              title: '화요일 · 현행 유형 & 독해 집중 (1일 3시간)',
+              detail: '수학 현행 유형·레벨별 부교재 풀이 + 영어 구문 독해(듣기 포함) 및 중1 문법 1:1 밀착 지도를 진행합니다.',
+            },
+            {
+              day: '수',
+              tag: '자기주도',
+              desc: '개념·오답노트',
+              special: true,
+              title: '수요일 · 가정 자기주도 클리닉 (수요일의 기적)',
+              detail: '등원 피로를 줄이고 가정에서 SKY 자체 제작 개념정리노트 · 3단계 오답노트(틀린 이유→바른 풀이→마무리 체크) · 셀프 주간 테스트를 완성합니다.',
+            },
+            {
+              day: '목',
+              tag: '원장 검수',
+              desc: '영·수 3시간',
+              special: false,
+              title: '목요일 · 원장님 노트 직접 검수 & 직강 (1일 3시간)',
+              detail: '수요일에 작성한 개념·오답노트를 원장님이 한 권 한 권 직접 검수·피드백·사인하고, 주간 심화 진도를 이어갑니다.',
+            },
+            {
+              day: '금',
+              tag: '주간 완성',
+              desc: '영·수 3시간',
+              special: false,
+              title: '금요일 · 단원 이해 평가 & 주간 완성 (1일 3시간)',
+              detail: '한 주간 학습한 수학·영어 핵심 단원 이해 테스트와 누적 오답 점검으로 완벽하게 한 주를 마무리합니다.',
+            },
           ].map((d) => (
-            <div
+            <button
+              type="button"
+              role="tab"
+              aria-selected={d.special ? 'true' : 'false'}
+              data-routine-day
+              data-routine-title={d.title}
+              data-routine-detail={d.detail}
               class:list={[
-                'rounded-2xl border p-2.5 sm:p-3.5',
+                'cursor-pointer rounded-2xl border p-2.5 text-center transition-all duration-200 hover:-translate-y-0.5 sm:p-3.5',
                 d.special
-                  ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
-                  : 'border-sky-border bg-white text-sky-navy',
+                  ? 'border-sky-blue bg-sky-blue text-white shadow-md'
+                  : 'border-sky-border bg-white text-sky-navy hover:border-sky-blue/60',
               ]}
             >
               <span class="block text-base font-black sm:text-lg">{d.day}</span>
-              <span class:list={['mt-1 block text-[10px] font-extrabold sm:text-xs', d.special ? 'text-sky-pill' : 'text-sky-blue']}>
+              <span
+                data-routine-tag
+                class:list={['mt-1 block text-[10px] font-extrabold sm:text-xs', d.special ? 'text-sky-pill' : 'text-sky-blue']}
+              >
                 {d.tag}
               </span>
-              <span class:list={['mt-0.5 hidden text-[11px] sm:block', d.special ? 'text-white/90' : 'text-sky-muted']}>
+              <span
+                data-routine-desc
+                class:list={['mt-0.5 hidden text-[11px] sm:block', d.special ? 'text-white/90' : 'text-sky-muted']}
+              >
                 {d.desc}
               </span>
-            </div>
+            </button>
           ))}
+        </div>
+
+        <div
+          id="routine-detail-panel"
+          class="mt-4 flex flex-col gap-1 rounded-2xl border border-sky-border bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+          aria-live="polite"
+        >
+          <div>
+            <p id="routine-detail-title" class="text-xs font-extrabold text-sky-blue sm:text-sm">
+              수요일 · 가정 자기주도 클리닉 (수요일의 기적)
+            </p>
+            <p id="routine-detail-body" class="mt-1 text-xs leading-relaxed text-sky-muted">
+              등원 피로를 줄이고 가정에서 SKY 자체 제작 개념정리노트 · 3단계 오답노트(틀린 이유→바른 풀이→마무리 체크) · 셀프 주간 테스트를 완성합니다.
+            </p>
+          </div>
+          <span class="shrink-0 text-[11px] font-bold text-sky-muted/80 sm:ml-4">요일을 눌러 확인 &uarr;</span>
         </div>
       </div>
     </div>
@@ -297,7 +402,7 @@ const targetSchools = academy.targetSchools ?? [];
     <div class="mx-auto max-w-[1120px] px-5 sm:px-6">
       <div class="relative text-center" data-reveal>
         <div class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold text-sky-royal shadow-2xs ring-1 ring-sky-border">
-          <span class="h-2 w-2 rounded-full bg-sky-blue"></span>
+          <span class="sky-pulse-blue h-2 w-2 rounded-full bg-sky-blue"></span>
           <span>VERIFIED RESULTS · 실제 성적·합격 사례</span>
         </div>
         <h2 class="mt-5 text-[28px] leading-[1.3] font-extrabold tracking-[-0.035em] text-sky-ink sm:text-[42px]">
@@ -307,9 +412,12 @@ const targetSchools = academy.targetSchools ?? [];
       </div>
 
       <!-- 2 Flagship Turnaround Cards (Exact Etoos247 #1F6BE0 & #1E51A2 Headers + Big Numbers) -->
-      <div class="mt-12 grid gap-6 lg:grid-cols-2" data-reveal>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
         <!-- Case 1: Busan Nam High Grade 1 -->
-        <article class="flex flex-col overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-[0_12px_32px_rgba(3,40,95,0.06)]">
+        <article
+          data-reveal="left"
+          class="sky-card-lift flex flex-col overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-[0_12px_32px_rgba(3,40,95,0.06)]"
+        >
           <div class="flex items-center justify-between bg-sky-royal px-6 py-4 text-white sm:px-8">
             <span class="text-sm font-extrabold sm:text-base">사례 1 · 고등 내신 최상위권 도약</span>
             <span class="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold">부산남고 1학년</span>
@@ -349,8 +457,8 @@ const targetSchools = academy.targetSchools ?? [];
             </div>
 
             <div class="mt-6 flex items-center justify-between pt-2 text-xs font-bold">
-              <a href="/results/busannam-h1-math-grade1-perfect" class="text-sky-blue hover:underline">
-                성과 스토리 자세히 보기 &rarr;
+              <a href="/results/busannam-h1-math-grade1-perfect" class="group text-sky-blue hover:underline">
+                성과 스토리 자세히 보기 <span class="studio-arrow">&rarr;</span>
               </a>
               <a
                 href="https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224476216083"
@@ -365,7 +473,11 @@ const targetSchools = academy.targetSchools ?? [];
         </article>
 
         <!-- Case 2: Myeongji & Gyeongil Middle Avg 94.42 -->
-        <article class="flex flex-col overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-[0_12px_32px_rgba(3,40,95,0.06)]">
+        <article
+          data-reveal="right"
+          data-reveal-delay="1"
+          class="sky-card-lift flex flex-col overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-[0_12px_32px_rgba(3,40,95,0.06)]"
+        >
           <div class="flex items-center justify-between bg-sky-indigo px-6 py-4 text-white sm:px-8">
             <span class="text-sm font-extrabold sm:text-base">사례 2 · 재원생 전체 평균을 끌어올린 힘</span>
             <span class="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold">명지중 · 경일중 2학년</span>
@@ -376,7 +488,14 @@ const targetSchools = academy.targetSchools ?? [];
               <div class="mt-3 flex flex-wrap items-baseline justify-center gap-3 border-b border-sky-border pb-6">
                 <span class="text-2xl font-extrabold text-sky-muted sm:text-3xl">중2 평균</span>
                 <span class="text-2xl font-black text-sky-indigo">&rarr;</span>
-                <span class="text-5xl font-black tracking-tight text-sky-indigo sm:text-[58px]">94.42점</span>
+                <span
+                  class="text-5xl font-black tracking-tight text-sky-indigo sm:text-[58px]"
+                  data-count-to="94.42"
+                  data-count-decimals="2"
+                  data-count-suffix="점"
+                >
+                  94.42점
+                </span>
               </div>
 
               <div class="mt-6 space-y-4">
@@ -397,7 +516,7 @@ const targetSchools = academy.targetSchools ?? [];
                     SKY 원장 직강 솔루션
                   </p>
                   <ul class="mt-2 space-y-1 text-xs leading-relaxed text-sky-navy sm:text-sm">
-                    <li>• 주 5일 매일 90분(본수업 60분 + 1:1 개별 오답 보충 30분) 완결</li>
+                    <li>• 주 4회 원장 직강(1일 3시간) + 수요일 자체 제작 개념·3단계 오답노트 완결</li>
                     <li>• 시험 기간 주말 오전 09:30 자습실 개방 및 레벨별 자체 교재 점검</li>
                   </ul>
                 </div>
@@ -405,8 +524,8 @@ const targetSchools = academy.targetSchools ?? [];
             </div>
 
             <div class="mt-6 flex items-center justify-between pt-2 text-xs font-bold">
-              <a href="/results/myeongji-gyeongil-m2-math-avg-94" class="text-sky-indigo hover:underline">
-                성과 스토리 자세히 보기 &rarr;
+              <a href="/results/myeongji-gyeongil-m2-math-avg-94" class="group text-sky-indigo hover:underline">
+                성과 스토리 자세히 보기 <span class="studio-arrow">&rarr;</span>
               </a>
               <a
                 href="https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=223935912415"
@@ -664,29 +783,61 @@ const targetSchools = academy.targetSchools ?? [];
           </div>
 
           <div class="mt-6 grid grid-cols-2 gap-3">
-            <figure class="overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice">
-              <img
-                src="/images/notebook-covers.webp"
-                alt="SKY영수학원 자체 제작 중등 수학 자기주도 개념정리노트와 오답노트 표지"
-                width="1600"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                class="aspect-[4/3] w-full object-cover"
-              />
-              <figcaption class="px-3 py-2 text-[11px] font-bold text-sky-navy">자체 제작 2종 노트</figcaption>
+            <figure class="sky-img-zoom-wrap overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice transition-colors hover:border-sky-blue">
+              <button
+                type="button"
+                data-lightbox-src="/images/notebook-covers.webp"
+                data-lightbox-caption="SKY 자체 제작 · 중등 수학 자기주도 개념정리노트 & 3단계 오답노트 (전 재원생 배부)"
+                class="group relative block w-full cursor-pointer text-left"
+                aria-label="자체 제작 2종 노트 크게 보기"
+              >
+                <div class="overflow-hidden">
+                  <img
+                    src="/images/notebook-covers.webp"
+                    alt="SKY영수학원 자체 제작 중등 수학 자기주도 개념정리노트와 오답노트 표지"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    class="sky-img-zoom aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <span class="absolute top-2 right-2 rounded-full bg-sky-dark/70 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs group-hover:bg-sky-blue">
+                  확대
+                </span>
+                <figcaption class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-sky-navy">
+                  <span>자체 제작 2종 노트</span>
+                  <span class="text-sky-blue">&plus;</span>
+                </figcaption>
+              </button>
             </figure>
-            <figure class="overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice">
-              <img
-                src="/images/error-note-inside.webp"
-                alt="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
-                width="1600"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                class="aspect-[4/3] w-full object-cover"
-              />
-              <figcaption class="px-3 py-2 text-[11px] font-bold text-sky-navy">실제 학생 3단계 작성본</figcaption>
+            <figure class="sky-img-zoom-wrap overflow-hidden rounded-[16px] border border-sky-border bg-sky-ice transition-colors hover:border-sky-blue">
+              <button
+                type="button"
+                data-lightbox-src="/images/error-note-inside.webp"
+                data-lightbox-caption="실제 중등 재원생 3단계 오답노트 작성본 (① 틀린 이유 분석 → ② 바른 풀이 전개 → ③ 원장님 검수)"
+                class="group relative block w-full cursor-pointer text-left"
+                aria-label="실제 학생 3단계 오답노트 크게 보기"
+              >
+                <div class="overflow-hidden">
+                  <img
+                    src="/images/error-note-inside.webp"
+                    alt="SKY영수학원 중등 재원생의 실제 3단계 오답노트 작성 사례"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    class="sky-img-zoom aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <span class="absolute top-2 right-2 rounded-full bg-sky-dark/70 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-xs group-hover:bg-sky-blue">
+                  확대
+                </span>
+                <figcaption class="flex items-center justify-between px-3 py-2 text-[11px] font-bold text-sky-navy">
+                  <span>실제 학생 3단계 작성본</span>
+                  <span class="text-sky-blue">&plus;</span>
+                </figcaption>
+              </button>
             </figure>
           </div>
         </div>
@@ -719,7 +870,7 @@ const targetSchools = academy.targetSchools ?? [];
               highlight: '타 학원 일정에 맞춘 유연한 시간 조율',
             },
           ].map((card) => (
-            <div class="flex flex-col justify-between rounded-[24px] border border-sky-border bg-white p-6 shadow-xs transition-all hover:border-sky-blue sm:p-7">
+            <div class="sky-card-lift flex flex-col justify-between rounded-[24px] border border-sky-border bg-white p-6 shadow-xs sm:p-7">
               <div>
                 <span class="inline-block rounded-full bg-sky-ice px-3 py-1 text-[10px] font-extrabold tracking-wider text-sky-blue uppercase">
                   {card.badge}
@@ -756,10 +907,40 @@ const targetSchools = academy.targetSchools ?? [];
         <p class="mx-auto mt-3 max-w-2xl text-sm text-sky-muted sm:text-base">
           영어·수학 단과 수강 또는 동시 수강 모두 가능하며, 학생별 타 학원 일정에 따라 등원 시간 조율이 가능합니다.
         </p>
+
+        <!-- Interactive Division Focus Pills (keeps full semantic table intact) -->
+        <div
+          class="mt-6 inline-flex flex-wrap justify-center gap-1.5 rounded-full border border-sky-border bg-sky-ice p-1.5"
+          role="group"
+          aria-label="과정별 시간표 강조 보기"
+          data-tuition-filter
+        >
+          {[
+            { key: 'all', label: '전체 과정' },
+            { key: '0', label: '초5·6 · 중등부' },
+            { key: '1', label: '고등 1학년' },
+            { key: '2', label: '고등 2학년' },
+            { key: '3', label: '고등 3학년' },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-tuition-key={tab.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-all',
+                idx === 0
+                  ? 'bg-sky-blue text-white shadow-xs'
+                  : 'text-sky-muted hover:bg-white hover:text-sky-navy',
+              ]}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <!-- Native HTML Table (Etoos247 Tab 2/3 Clean Table Style) -->
-      <div class="mt-10 overflow-x-auto rounded-[20px] border border-sky-border bg-white shadow-2xs" data-reveal>
+      <div class="mt-8 overflow-x-auto rounded-[20px] border border-sky-border bg-white shadow-2xs" data-reveal>
         <table class="w-full min-w-[760px] border-collapse text-left text-sm">
           <caption class="sr-only">SKY영수학원 학년별 정규 시간표, 커리큘럼 및 월 원비표</caption>
           <thead>
@@ -772,8 +953,8 @@ const targetSchools = academy.targetSchools ?? [];
             </tr>
           </thead>
           <tbody class="divide-y divide-sky-border">
-            {academy.curriculumTable.map((row) => (
-              <tr class="transition-colors hover:bg-sky-ice/60">
+            {academy.curriculumTable.map((row, idx) => (
+              <tr data-tuition-row={String(idx)} class="transition-all duration-200 hover:bg-sky-ice/60">
                 <th scope="row" class="px-5 py-5 align-top font-extrabold text-sky-navy">
                   {row.division}
                 </th>
@@ -940,7 +1121,7 @@ const targetSchools = academy.targetSchools ?? [];
               href={academy.address.naverMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full bg-[#03c75a] px-5 py-2.5 text-xs font-extrabold text-white transition-opacity hover:opacity-90"
+              class="inline-flex items-center gap-1.5 rounded-full bg-[#03c75a] px-5 py-2.5 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:opacity-95"
             >
               네이버 지도 길찾기 &rarr;
             </a>
@@ -948,23 +1129,41 @@ const targetSchools = academy.targetSchools ?? [];
               href={academy.address.kakaoMapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full bg-[#fee500] px-5 py-2.5 text-xs font-extrabold text-[#191919] transition-opacity hover:opacity-90"
+              class="inline-flex items-center gap-1.5 rounded-full bg-[#fee500] px-5 py-2.5 text-xs font-extrabold text-[#191919] transition-all hover:-translate-y-0.5 hover:opacity-95"
             >
               카카오맵 길찾기 &rarr;
             </a>
+            <button
+              type="button"
+              data-copy-text={academy.address.full}
+              data-copy-label="학원 주소가 복사되었습니다 ✓"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-sky-border bg-white px-4 py-2.5 text-xs font-bold text-sky-navy transition-colors hover:border-sky-blue hover:text-sky-blue"
+            >
+              주소 복사
+            </button>
             <a
               href={academy.social.naverBlog.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full border border-sky-border bg-white px-5 py-2.5 text-xs font-bold text-sky-navy hover:border-sky-blue hover:text-sky-blue"
+              class="inline-flex items-center gap-1.5 rounded-full border border-sky-border bg-white px-5 py-2.5 text-xs font-bold text-sky-navy transition-colors hover:border-sky-blue hover:text-sky-blue"
             >
               공식 네이버 블로그 &rarr;
             </a>
           </div>
         </div>
 
-        <div class="rounded-[20px] border border-sky-border bg-white p-6 lg:col-span-5">
-          <p class="text-xs font-extrabold text-sky-blue">직통 상담 전화 · 카카오톡</p>
+        <div class="sky-card-lift rounded-[20px] border border-sky-border bg-white p-6 lg:col-span-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold text-sky-blue">직통 상담 전화 · 카카오톡</p>
+            <button
+              type="button"
+              data-copy-text={academy.phone}
+              data-copy-label="전화번호(051-714-1339)가 복사되었습니다 ✓"
+              class="cursor-pointer rounded-full bg-sky-ice px-2.5 py-1 text-[11px] font-bold text-sky-navy transition-colors hover:bg-sky-tint hover:text-sky-blue"
+            >
+              번호 복사
+            </button>
+          </div>
           <a href={`tel:${academy.phone}`} class="mt-1 block text-3xl font-black tracking-tight text-sky-navy hover:text-sky-blue">
             {academy.phone}
           </a>
@@ -1006,7 +1205,7 @@ const targetSchools = academy.targetSchools ?? [];
       </div>
 
       <!-- Clean Boxed High-Conversion Form Card -->
-      <div class="mt-10 rounded-[24px] bg-white p-6 text-sky-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-10" data-reveal>
+      <div class="mt-10 rounded-[24px] bg-white p-6 text-sky-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:p-10" data-reveal="scale">
         <form id="inquiry-form" class="space-y-6" novalidate>
           <!-- Honeypot -->
           <div class="sr-only" aria-hidden="true">
@@ -1147,7 +1346,7 @@ const targetSchools = academy.targetSchools ?? [];
 
             <button
               type="submit"
-              class="shrink-0 cursor-pointer rounded-xl bg-sky-blue px-8 py-4 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(12,121,252,0.32)] transition-all hover:bg-sky-royal active:scale-[0.99] sm:text-base"
+              class="sky-cta-shimmer shrink-0 cursor-pointer rounded-xl bg-sky-blue px-8 py-4 text-sm font-extrabold text-white shadow-[0_10px_24px_rgba(12,121,252,0.32)] transition-all hover:-translate-y-0.5 hover:bg-sky-royal active:scale-[0.99] sm:text-base"
             >
               퀵 무료상담 예약하기 &rarr;
             </button>
@@ -1165,36 +1364,152 @@ const targetSchools = academy.targetSchools ?? [];
   </section>
 
   <script is:inline define:vars={{ academyPhone: academy.phone, formEndpoint: academy.formEndpoint || '/api/inquiry' }}>
-    // 0) 히어로 경로 위젯 인터랙션 (초5·6 / 중등 / 고등 프리셋 전환)
+    // 0) 히어로 경로 위젯 인터랙션 (부드러운 텍스트 스왑 + 자동 순환 + 아이콘 회전)
     (() => {
       const startEl = document.getElementById('hero-route-start');
       const endEl = document.getElementById('hero-route-end');
       const cycleBtn = document.getElementById('hero-route-cycle');
+      const routeCard = document.getElementById('hero-route-card');
       const presetBtns = Array.from(document.querySelectorAll('[data-route-preset]'));
       if (!startEl || !endEl || presetBtns.length === 0) return;
 
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let activeIdx = 2;
-      const setPreset = (idx) => {
+      let spinDeg = 0;
+      let paused = false;
+
+      const setPreset = (idx, animate = true) => {
         activeIdx = (idx + presetBtns.length) % presetBtns.length;
         const btn = presetBtns[activeIdx];
         const start = btn.getAttribute('data-start') || '';
         const end = btn.getAttribute('data-end') || '';
         startEl.textContent = start;
         endEl.innerHTML = `${end}<span class="sky-cursor ml-0.5 font-normal text-sky-blue">|</span>`;
+
+        if (animate && !reducedMotion) {
+          [startEl, endEl].forEach((el) => {
+            el.classList.remove('sky-route-swap');
+            void el.offsetWidth;
+            el.classList.add('sky-route-swap');
+          });
+          if (cycleBtn) {
+            const svg = cycleBtn.querySelector('svg');
+            if (svg) {
+              spinDeg += 180;
+              svg.style.transform = `rotate(${spinDeg}deg)`;
+            }
+          }
+        }
+
         presetBtns.forEach((b, i) => {
           const active = i === activeIdx;
           b.classList.toggle('bg-sky-navy', active);
           b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-2xs', active);
           b.classList.toggle('bg-sky-ice', !active);
           b.classList.toggle('text-sky-muted', !active);
         });
       };
 
-      presetBtns.forEach((btn, i) => btn.addEventListener('click', () => setPreset(i)));
-      if (cycleBtn) cycleBtn.addEventListener('click', () => setPreset(activeIdx + 1));
+      presetBtns.forEach((btn, i) =>
+        btn.addEventListener('click', () => {
+          paused = true;
+          setPreset(i, true);
+        })
+      );
+      if (cycleBtn) {
+        cycleBtn.addEventListener('click', () => {
+          paused = true;
+          setPreset(activeIdx + 1, true);
+        });
+      }
+      if (routeCard) {
+        routeCard.addEventListener('mouseenter', () => { paused = true; });
+        routeCard.addEventListener('mouseleave', () => { paused = false; });
+      }
+      if (!reducedMotion) {
+        setInterval(() => {
+          if (!paused && document.visibilityState === 'visible') {
+            setPreset(activeIdx + 1, true);
+          }
+        }, 4800);
+      }
     })();
 
-    // 1) 성과 아카이브 카테고리 필터 탭
+    // 0-b) 2027 중등 주간 루틴 인터랙티브 요일 선택
+    (() => {
+      const dayBtns = Array.from(document.querySelectorAll('[data-routine-day]'));
+      const titleEl = document.getElementById('routine-detail-title');
+      const bodyEl = document.getElementById('routine-detail-body');
+      const panelEl = document.getElementById('routine-detail-panel');
+      if (dayBtns.length === 0 || !titleEl || !bodyEl) return;
+
+      dayBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-routine-title') || '';
+          const detail = btn.getAttribute('data-routine-detail') || '';
+          titleEl.textContent = title;
+          bodyEl.textContent = detail;
+          if (panelEl) {
+            panelEl.classList.remove('sky-route-swap');
+            void panelEl.offsetWidth;
+            panelEl.classList.add('sky-route-swap');
+          }
+          dayBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('border-sky-blue', active);
+            b.classList.toggle('bg-sky-blue', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow-md', active);
+            b.classList.toggle('border-sky-border', !active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-sky-navy', !active);
+            const tag = b.querySelector('[data-routine-tag]');
+            const desc = b.querySelector('[data-routine-desc]');
+            if (tag) {
+              tag.classList.toggle('text-sky-pill', active);
+              tag.classList.toggle('text-sky-blue', !active);
+            }
+            if (desc) {
+              desc.classList.toggle('text-white/90', active);
+              desc.classList.toggle('text-sky-muted', !active);
+            }
+          });
+        });
+      });
+    })();
+
+    // 0-c) 과정별 시간표·원비 강조 필터
+    (() => {
+      const filterGroup = document.querySelector('[data-tuition-filter]');
+      const rows = Array.from(document.querySelectorAll('[data-tuition-row]'));
+      if (!filterGroup || rows.length === 0) return;
+
+      const btns = Array.from(filterGroup.querySelectorAll('[data-tuition-key]'));
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-tuition-key') || 'all';
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-sky-blue', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow-xs', active);
+            b.classList.toggle('text-sky-muted', !active);
+          });
+          rows.forEach((row) => {
+            const rowKey = row.getAttribute('data-tuition-row');
+            const isAll = key === 'all';
+            const match = isAll || rowKey === key;
+            row.classList.toggle('bg-sky-tint/70', !isAll && match);
+            row.classList.toggle('opacity-40', !match);
+          });
+        });
+      });
+    })();
+
+    // 1) 성과 아카이브 카테고리 필터 탭 (부드러운 팝인 애니메이션)
     (() => {
       const tabContainer = document.querySelector('[data-filter-tabs="home-results"]');
       const grid = document.getElementById('home-results-grid');
@@ -1211,7 +1526,13 @@ const targetSchools = academy.targetSchools ?? [];
           cards.forEach((card) => {
             const show = selected === '전체' || card.getAttribute('data-result-category') === selected;
             card.classList.toggle('hidden', !show);
-            if (show) visibleCount += 1;
+            if (show) {
+              card.classList.remove('sky-filter-in');
+              void card.offsetWidth;
+              card.style.animationDelay = `${Math.min(visibleCount * 45, 240)}ms`;
+              card.classList.add('sky-filter-in');
+              visibleCount += 1;
+            }
           });
           tabs.forEach((t) => {
             const active = t === tab;
@@ -1226,7 +1547,7 @@ const targetSchools = academy.targetSchools ?? [];
       });
     })();
 
-    // 2) 스티키 다크 탭바 스크롤 액티브 동기화
+    // 2) 스티키 다크 탭바 실시간 스크롤 스파이 동기화
     (() => {
       const stickyTabs = Array.from(document.querySelectorAll('[data-sticky-tab]'));
       if (stickyTabs.length === 0) return;
@@ -1234,9 +1555,19 @@ const targetSchools = academy.targetSchools ?? [];
       const setActive = (href) => {
         stickyTabs.forEach((t) => {
           const match = t.getAttribute('href') === href;
-          t.classList.toggle('bg-white/5', match);
+          t.classList.toggle('bg-white/8', match);
           t.classList.toggle('text-white', match);
           t.classList.toggle('text-white/70', !match);
+          const dot = t.querySelector('[data-sticky-dot]');
+          const bar = t.querySelector('[data-sticky-bar]');
+          if (dot) {
+            dot.classList.toggle('opacity-100', match);
+            dot.classList.toggle('opacity-0', !match);
+          }
+          if (bar) {
+            bar.classList.toggle('scale-x-100', match);
+            bar.classList.toggle('scale-x-0', !match);
+          }
         });
       };
 
@@ -1246,6 +1577,41 @@ const targetSchools = academy.targetSchools ?? [];
           if (href) setActive(href);
         });
       });
+
+      const sectionMap = [
+        { id: 'intro', href: '#intro' },
+        { id: 'results', href: '#intro' },
+        { id: 'system', href: '#system' },
+        { id: 'care', href: '#system' },
+        { id: 'tuition', href: '#tuition' },
+        { id: 'faq', href: '#faq' },
+        { id: 'location', href: '#faq' },
+      ];
+
+      let spyTicking = false;
+      const updateStickySpy = () => {
+        spyTicking = false;
+        const probeY = window.scrollY + 180;
+        let currentHref = '#intro';
+        for (const item of sectionMap) {
+          const el = document.getElementById(item.id);
+          if (el && el.offsetTop <= probeY) {
+            currentHref = item.href;
+          }
+        }
+        setActive(currentHref);
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!spyTicking) {
+            spyTicking = true;
+            window.requestAnimationFrame(updateStickySpy);
+          }
+        },
+        { passive: true }
+      );
+      updateStickySpy();
     })();
 
     // 3) 맞춤 진단기·상세 페이지 프리필 + 상담 폼 검증 · /api/inquiry · 복사/문자/전화 폴백

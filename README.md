@@ -7,14 +7,14 @@
 
 - `src/data/academy.json`: 학원명, 전화번호(`051-714-1339`), 주소, 운영시간, 시간표, 월 원비, 대상 학교, FAQ 단일 관리 파일
 - `src/data/schools.ts`: 명지중·경일중·부산남고·경일고·명호고/대저고/명지고/오션중·초5·6 예비중1 학교별 내신 대비 허브
-- `src/data/guides.ts`: 2022 개정 5등급제 내신, 자유학기제 중1 서술형, 수학 5단계 오답노트 등 학습·입시 실전 가이드 6편
-- `src/content/results/*.md`: 성적 향상·합격 성과·모집 안내 Markdown 아카이브 (네이버 블로그 `blog.naver.com/sky_hant` 연동)
+- `src/data/guides.ts`: 2022 개정 5등급제 내신, 자유학기제 중1 서술형, 수학 5단계 오답노트, 2027 중등 주 4회 개편 등 학습·입시 실전 가이드 8편
+- `src/content/results/*.md`: 성적 향상·합격 성과·2027 개편 안내 Markdown 아카이브 8건 (네이버 블로그 `blog.naver.com/sky_hant` 연동)
 - `src/pages/diagnosis.astro`: 1분 맞춤 반 추천 · 학습 진단기 (메인 상담 예약 폼 자동 연동)
 - `src/pages/curriculum.astro`: 정규 시간표 · 커리큘럼 · 투명한 원비 전용 페이지
-- `src/layouts/BaseLayout.astro`: 공통 레이아웃 및 `EducationalOrganization` / `LocalBusiness` / `FAQPage` / `HowTo` JSON-LD
-- `src/pages/llms.txt.ts`, `llms-full.txt.ts`, `api/academy-facts.json.ts`, `public/.well-known/agent-card.json`: AI 검색 최적화(GEO) 엔드포인트
+- `src/layouts/BaseLayout.astro`: 공통 레이아웃 및 `EducationalOrganization` / `LocalBusiness` / `FAQPage` / `HowTo` / `SpeakableSpecification` JSON-LD
+- `src/pages/llms.txt.ts`, `llms-full.txt.ts`, `api/academy-facts.json.ts`, `api/tuition-schedule.json.ts`, `public/.well-known/agent-card.json`: AI 검색 최적화(GEO/AIO/A2A) 엔드포인트
 - `functions/api/inquiry.ts`: Cloudflare Pages Functions 무료 학습 상담 예약 API (Webhook / Resend / 문자·복사 폴백 지원)
-- `scripts/sync-blog.mjs`: 네이버 블로그 RSS(`https://rss.blog.naver.com/sky_hant.xml`) 최신 글 동기화 확인 스크립트
+- `scripts/sync-blog.mjs`, `scripts/audit-geo.mjs`, `scripts/ping-indexnow.mjs`: 네이버 블로그 RSS 동기화, GEO 14개 항목 자동 감사, IndexNow 자동 색인 스크립트
 
 ## 로컬 실행 및 빌드
 
@@ -22,6 +22,7 @@
 npm install
 npm run dev
 npm run build
+npm run geo:audit
 npm run sync:test
 ```
 
