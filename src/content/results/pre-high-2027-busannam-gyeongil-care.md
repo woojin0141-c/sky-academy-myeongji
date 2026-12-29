@@ -14,7 +14,7 @@ highlights:
 keyPrograms:
   - '고1 A·B반 (수학 월·수·금 / 영어 화·목·토)'
   - '2022 개정 공통수학 1·2 · 서술형 1:1 첨삭'
-  - '9년 연속 원비 동결 (고1 영 30만 · 수 30만)'
+  - '고1 주 3회 투명 원비 (영 32만 · 수 32만)'
 featured: true
 order: 4
 coverImage: '/images/hero-classroom.webp'
