@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import academy from '../../data/academy.json';
+import { SCHOOL_HUBS } from '../../data/schools';
+
+const baseUrl = academy.siteUrl.replace(/\/+$/, '');
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '학교별 내신 대비 안내', item: `${baseUrl}/schools` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`명지국제신도시 학교별 내신 대비 안내 | ${academy.name}`}
+  description="명지중, 경일중, 부산남고, 경일고, 명호고·대저고·명지고·오션중 및 명지초·신명초·명원초·명일초 예비중1까지 학교별 맞춤 영어·수학 내신 대비 전략 허브입니다."
+  canonicalPath="/schools"
+  includeFaqSchema={false}
+  extraJsonLd={breadcrumbSchema}
+>
+  <section class="sky-hero-bg border-b border-sky-border py-12 sm:py-16">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <nav aria-label="현재 위치" class="text-xs font-medium text-sky-navy/70">
+        <a href="/" class="hover:text-sky-blue">홈</a>
+        <span class="mx-2">/</span>
+        <span class="font-bold text-sky-navy">학교별 내신 대비 안내</span>
+      </nav>
+      <span class="mt-4 inline-block rounded-full bg-white/85 px-3.5 py-1 text-xs font-extrabold text-sky-blue">
+        SCHOOL STRATEGY HUBS · {SCHOOL_HUBS.length} HUBS
+      </span>
+      <h1 class="mt-3 text-3xl font-black tracking-[-0.03em] text-sky-navy sm:text-4xl">
+        명지국제신도시 학교별 내신 대비 안내
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#1f3b64] sm:text-base">
+        학교마다 다른 교과서, 부교재, 서술형 출제 경향과 기출 데이터를 바탕으로 명지 지역 초·중·고교별 정밀 대비 전략을 운영합니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SCHOOL_HUBS.map((school) => (
+          <a
+            href={`/schools/${school.slug}`}
+            class="group flex flex-col justify-between rounded-[22px] border border-sky-border bg-sky-ice/60 p-6 transition-all hover:-translate-y-0.5 hover:border-sky-blue hover:bg-white hover:shadow-md"
+          >
+            <div>
+              <span class="inline-block rounded-full bg-sky-tint px-3 py-1 text-[11px] font-bold text-sky-blue">
+                {school.schoolGroup}
+              </span>
+              <h2 class="mt-3 text-xl font-extrabold text-sky-navy group-hover:text-sky-blue">
+                {school.shortTitle}
+              </h2>
+              <p class="mt-2.5 text-sm leading-[1.8] text-sky-muted">
+                {school.answerSummary}
+              </p>
+            </div>
+            <div class="mt-6 border-t border-sky-border pt-4 text-xs font-bold text-sky-blue">
+              학교별 내신 전략 · 시간표 보기 <span class="studio-arrow">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+{
+  "name": "sky-academy-myeongji",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SKY영수학원 공식 홈페이지 — 부산 강서구 명지국제신도시 초5·6 예비중·중등·고등 영·수 원장 직강 전문학원",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sync:blog": "node scripts/sync-blog.mjs",
+    "sync:test": "node scripts/sync-blog.mjs --self-test"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,242 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import academy from '../../data/academy.json';
+import { SCHOOL_HUBS, type SchoolHubItem } from '../../data/schools';
+import { GUIDES } from '../../data/guides';
+
+export async function getStaticPaths() {
+  return SCHOOL_HUBS.map((school) => ({
+    params: { slug: school.slug },
+    props: { school },
+  }));
+}
+
+const { school } = Astro.props as { school: SchoolHubItem };
+const allResults = (await getCollection('results')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const resultMap = new Map(allResults.map((r) => [r.id, r]));
+const relatedResults = school.fallbackResultSlugs
+  .map((slug) => resultMap.get(slug))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+const relatedGuides = school.relatedGuideSlugs
+  .map((slug) => GUIDES.find((g) => g.slug === slug))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+const otherSchools = SCHOOL_HUBS.filter((s) => s.slug !== school.slug);
+
+const baseUrl = academy.siteUrl.replace(/\/+$/, '');
+const pagePath = `/schools/${school.slug}`;
+
+const inquiryParams = new URLSearchParams({
+  schoolGrade: school.inquiryGrade,
+  subject: school.inquirySubject,
+  ref: `학교허브_${school.shortTitle}`,
+});
+const inquiryHref = `/?${inquiryParams.toString()}#reservation`;
+
+const courseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: school.title,
+  description: school.metaDescription,
+  url: `${baseUrl}${pagePath}`,
+  provider: {
+    '@type': 'EducationalOrganization',
+    '@id': `${baseUrl}/#organization`,
+    name: academy.fullName,
+    url: baseUrl,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: school.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '학교별 내신 대비', item: `${baseUrl}/schools` },
+    { '@type': 'ListItem', position: 3, name: school.shortTitle, item: `${baseUrl}${pagePath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${school.title} | ${academy.name}`}
+  description={school.metaDescription}
+  canonicalPath={pagePath}
+  ogImage={school.ogImage}
+  includeFaqSchema={false}
+  extraJsonLd={[courseSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="sky-hero-bg border-b border-sky-border py-12 sm:py-16">
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-6">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-sky-navy/70">
+        <a href="/" class="hover:text-sky-blue">홈</a>
+        <span>/</span>
+        <a href="/schools" class="hover:text-sky-blue">학교별 내신 대비</a>
+        <span>/</span>
+        <span class="font-bold text-sky-navy">{school.shortTitle}</span>
+      </nav>
+      <span class="mt-4 inline-block rounded-full bg-white/85 px-3.5 py-1 text-xs font-extrabold text-sky-blue">
+        {school.eyebrow}
+      </span>
+      <h1 class="mt-3 text-3xl font-black leading-tight tracking-[-0.03em] text-sky-navy sm:text-4xl">
+        {school.title}
+      </h1>
+      <p class="mt-3 text-xs font-medium text-sky-navy/75">
+        직강 운영: {academy.fullName} | 업데이트: {school.updatedDate} | 상담문의: {academy.phone}
+      </p>
+    </div>
+  </section>
+
+  <article class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-6">
+      <!-- Answer-First 핵심 요약 박스 -->
+      <div class="rounded-[20px] border-l-4 border-sky-blue bg-sky-ice p-6 sm:p-7">
+        <p class="text-[11px] font-extrabold tracking-wider text-sky-blue uppercase">Quick Answer · 학교별 핵심 요약</p>
+        <p class="mt-2 text-sm leading-[1.9] font-medium text-sky-navy sm:text-[15px]">
+          {school.answerSummary}
+        </p>
+      </div>
+
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {school.keyFacts.map((fact) => (
+          <div class="rounded-2xl border border-sky-border bg-white p-4 shadow-2xs">
+            <dt class="text-[11px] font-extrabold text-sky-blue uppercase">{fact.label}</dt>
+            <dd class="mt-1.5 text-xs font-semibold leading-relaxed text-sky-navy">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-12 space-y-12">
+        <section>
+          <h2 class="text-xl font-extrabold text-sky-navy">출제 경향 및 SKY영수학원 대비 포인트</h2>
+          <ul class="mt-4 space-y-2.5 text-sm leading-[1.85] text-[#374151]">
+            {school.examCharacteristics.map((point) => (
+              <li class="rounded-xl bg-sky-ice/70 px-4 py-3">✓ {point}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-extrabold text-sky-navy">세부 대비 전략 및 교재</h2>
+          <div class="mt-4 overflow-x-auto rounded-[20px] border border-sky-border">
+            <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b-2 border-sky-navy bg-sky-ice">
+                  <th class="w-1/4 px-5 py-3.5 text-xs font-extrabold text-sky-navy">구분</th>
+                  <th class="w-2/5 px-5 py-3.5 text-xs font-extrabold text-sky-navy">핵심 전략</th>
+                  <th class="w-1/3 px-5 py-3.5 text-xs font-extrabold text-sky-navy">사용 교재</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sky-border">
+                {school.strategyTable.map((row) => (
+                  <tr>
+                    <th scope="row" class="px-5 py-4 align-top font-extrabold text-sky-navy">{row.category}</th>
+                    <td class="px-5 py-4 align-top text-xs leading-[1.8] text-sky-ink">{row.strategy}</td>
+                    <td class="px-5 py-4 align-top text-xs leading-[1.8] text-sky-muted">{row.textbook}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {relatedResults.length > 0 && (
+          <section>
+            <h2 class="text-xl font-extrabold text-sky-navy">관련 검증 성과 및 프로그램</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+              {relatedResults.map((res) => (
+                <a
+                  href={`/results/${res.id}`}
+                  class="group rounded-2xl border border-sky-border bg-sky-ice/60 p-5 transition-all hover:border-sky-blue hover:bg-white hover:shadow-sm"
+                >
+                  <p class="text-[11px] font-bold text-sky-blue">{res.data.category} · {res.data.publishedDate}</p>
+                  <h3 class="mt-2 text-sm font-extrabold leading-snug text-sky-navy group-hover:text-sky-blue">
+                    {res.data.title}
+                  </h3>
+                  <p class="mt-2 line-clamp-2 text-xs text-sky-muted">{res.data.summary}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section>
+          <h2 class="text-xl font-extrabold text-sky-navy">자주 묻는 질문</h2>
+          <div class="mt-4 space-y-3">
+            {school.faqs.map((faq, idx) => (
+              <details class="studio-faq rounded-2xl border border-sky-border bg-sky-ice/70 px-5 py-4" open={idx === 0}>
+                <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-bold text-sky-navy">
+                  <span>Q. {faq.question}</span>
+                  <span class="faq-plus text-lg font-bold text-sky-blue">+</span>
+                </summary>
+                <div class="mt-3 border-t border-sky-border pt-3 text-sm leading-[1.85] text-sky-muted">{faq.answer}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {relatedGuides.length > 0 && (
+          <section>
+            <h2 class="text-base font-extrabold text-sky-navy">함께 보면 좋은 학습 가이드</h2>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {relatedGuides.map((g) => (
+                <a
+                  href={`/guides/${g.slug}`}
+                  class="rounded-full border border-sky-border bg-white px-4 py-2 text-xs font-bold text-sky-navy hover:border-sky-blue hover:text-sky-blue"
+                >
+                  {g.shortTitle} &rarr;
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div class="flex flex-wrap items-center gap-3 border-t border-sky-border pt-8">
+          <a
+            href={inquiryHref}
+            class="rounded-full bg-sky-blue px-7 py-3.5 text-xs font-extrabold text-white shadow-sm hover:bg-sky-royal"
+          >
+            {school.shortTitle} 무료 수준 진단 예약 &rarr;
+          </a>
+          <a
+            href="/diagnosis"
+            class="rounded-full border border-sky-navy bg-white px-6 py-3.5 text-xs font-extrabold text-sky-navy hover:bg-sky-tint"
+          >
+            1분 맞춤 반 추천 받기
+          </a>
+        </div>
+
+        <section class="border-t border-sky-border pt-8">
+          <p class="text-[11px] font-extrabold text-sky-blue uppercase">Other School Hubs</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {otherSchools.map((s) => (
+              <a
+                href={`/schools/${s.slug}`}
+                class="rounded-full bg-sky-ice px-3.5 py-2 text-xs font-semibold text-sky-navy hover:bg-sky-tint hover:text-sky-blue"
+              >
+                {s.shortTitle}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

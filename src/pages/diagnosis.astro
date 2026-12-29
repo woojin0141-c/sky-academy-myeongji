@@ -1,0 +1,409 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import academy from '../data/academy.json';
+
+const baseUrl = academy.siteUrl.replace(/\/+$/, '');
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '1분 맞춤 반 추천 · 진단', item: `${baseUrl}/diagnosis` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`1분 맞춤 반 추천 · 학습 진단 | ${academy.name}`}
+  description="학년, 학교, 희망 과목과 현재 학습 고민을 선택하면 SKY영수학원의 추천 반, 정규 시간표, 예상 월 원비와 맞춤 무료 상담 체크포인트를 즉시 확인하실 수 있습니다."
+  canonicalPath="/diagnosis"
+  includeFaqSchema={false}
+  extraJsonLd={breadcrumbSchema}
+>
+  <section class="sky-hero-bg border-b border-sky-border py-12 sm:py-16">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <nav aria-label="현재 위치" class="text-xs font-medium text-sky-navy/70">
+        <a href="/" class="hover:text-sky-blue">홈</a>
+        <span class="mx-2">/</span>
+        <span class="font-bold text-sky-navy">1분 맞춤 반 추천 · 진단</span>
+      </nav>
+      <span class="mt-4 inline-block rounded-full bg-white/85 px-3.5 py-1 text-xs font-extrabold text-sky-blue">
+        SKY DIAGNOSTIC · 1분 맞춤 반 찾기
+      </span>
+      <h1 class="mt-3 text-3xl font-black tracking-[-0.03em] text-sky-navy sm:text-4xl">
+        우리 아이에게 딱 맞는 반과 시간표 진단
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#1f3b64] sm:text-base">
+        학년, 학교, 희망 과목과 현재 고민을 선택하시면 SKY영수학원의 추천 반·정규 시간표·월 원비를 즉시 확인하고 무료 상담으로 바로 연결됩니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- 좌측: 4단계 인터랙티브 선택 -->
+        <div class="space-y-9 lg:col-span-7">
+          <!-- Step 1: 학년 -->
+          <div class="rounded-[24px] border border-sky-border bg-sky-ice/60 p-6">
+            <span class="rounded-full bg-sky-tint px-3 py-1 text-[11px] font-extrabold text-sky-blue">STEP 01</span>
+            <h2 class="mt-2.5 text-lg font-extrabold text-sky-navy">현재 학년(또는 진학 예정)을 선택하세요</h2>
+            <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-diag-group="grade">
+              {[
+                { value: '초5·6 예비중1', label: '초5·6 예비중1' },
+                { value: '중1', label: '중학교 1학년' },
+                { value: '중2', label: '중학교 2학년' },
+                { value: '중3', label: '중학교 3학년' },
+                { value: '고1', label: '고등학교 1학년' },
+                { value: '고2', label: '고등학교 2학년' },
+                { value: '고3', label: '고등학교 3학년' },
+              ].map((opt, idx) => (
+                <button
+                  type="button"
+                  data-diag-value={opt.value}
+                  aria-pressed={idx === 1 ? 'true' : 'false'}
+                  class:list={[
+                    'cursor-pointer rounded-xl border px-3 py-3 text-xs font-bold transition-all',
+                    idx === 1
+                      ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
+                      : 'border-sky-border bg-white text-sky-navy hover:border-sky-blue',
+                  ]}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 2: 학교 -->
+          <div class="rounded-[24px] border border-sky-border bg-sky-ice/60 p-6">
+            <span class="rounded-full bg-sky-tint px-3 py-1 text-[11px] font-extrabold text-sky-blue">STEP 02</span>
+            <h2 class="mt-2.5 text-lg font-extrabold text-sky-navy">재학 중이거나 진학 예정인 학교는 어디인가요?</h2>
+            <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-diag-group="school">
+              {[
+                '명지중',
+                '경일중',
+                '오션중',
+                '부산남고',
+                '경일고',
+                '명호고·대저고·명지고',
+                '명지·신명·명원·명일초',
+                '기타 명지·강서 학교',
+              ].map((school, idx) => (
+                <button
+                  type="button"
+                  data-diag-value={school}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'cursor-pointer rounded-xl border px-3 py-3 text-xs font-bold transition-all',
+                    idx === 0
+                      ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
+                      : 'border-sky-border bg-white text-sky-navy hover:border-sky-blue',
+                  ]}
+                >
+                  {school}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 3: 희망 과목 -->
+          <div class="rounded-[24px] border border-sky-border bg-sky-ice/60 p-6">
+            <span class="rounded-full bg-sky-tint px-3 py-1 text-[11px] font-extrabold text-sky-blue">STEP 03</span>
+            <h2 class="mt-2.5 text-lg font-extrabold text-sky-navy">수강을 고려 중인 과목을 선택하세요</h2>
+            <div class="mt-4 grid grid-cols-3 gap-2.5" data-diag-group="subject">
+              {['영어 + 수학', '수학 집중', '영어 집중'].map((subj, idx) => (
+                <button
+                  type="button"
+                  data-diag-value={subj}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'cursor-pointer rounded-xl border px-3 py-3.5 text-xs font-bold transition-all',
+                    idx === 0
+                      ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
+                      : 'border-sky-border bg-white text-sky-navy hover:border-sky-blue',
+                  ]}
+                >
+                  {subj}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Step 4: 핵심 고민 -->
+          <div class="rounded-[24px] border border-sky-border bg-sky-ice/60 p-6">
+            <span class="rounded-full bg-sky-tint px-3 py-1 text-[11px] font-extrabold text-sky-blue">STEP 04</span>
+            <h2 class="mt-2.5 text-lg font-extrabold text-sky-navy">가장 먼저 해결하고 싶은 과제는 무엇인가요?</h2>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2" data-diag-group="goal">
+              {[
+                { value: '개념·연산 기본기 보완', desc: '개념 구멍과 연산·문법 기초부터 차근차근 점검' },
+                { value: '서술형·내신 90점+ 도약', desc: '자유학기제 모의평가·서술형 40% 감점 방지' },
+                { value: '고등 1등급·심화·대입 전략', desc: '학교 부교재·변형문제·모의고사 1등급 집중' },
+                { value: '매일 공부하는 자기주도 습관', desc: '주 5일 루틴·오답노트·단어 TEST 습관 완성' },
+              ].map((g, idx) => (
+                <button
+                  type="button"
+                  data-diag-value={g.value}
+                  aria-pressed={idx === 1 ? 'true' : 'false'}
+                  class:list={[
+                    'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+                    idx === 1
+                      ? 'border-sky-blue bg-sky-blue text-white shadow-sm'
+                      : 'border-sky-border bg-white text-sky-navy hover:border-sky-blue',
+                  ]}
+                >
+                  <span class="block text-xs font-extrabold">{g.value}</span>
+                  <span class="mt-1 block text-[11px] opacity-80">{g.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 실시간 추천 반 & 예상 원비 카드 -->
+        <aside class="lg:col-span-5">
+          <div class="sticky top-6 overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-[0_18px_40px_rgba(3,40,95,0.1)]">
+            <div class="bg-sky-navy px-6 py-5 text-white sm:px-7">
+              <p class="text-[11px] font-bold tracking-wider text-sky-pill uppercase">Recommended Track</p>
+              <h2 id="diag-class-name" class="mt-1.5 text-xl font-extrabold leading-snug">
+                중1 자유학기제 실전 대비 · 원장 직강반 (명지중)
+              </h2>
+              <p id="diag-summary-line" class="mt-1.5 text-xs text-white/75">
+                중1 · 명지중 · 영어 + 수학 · 서술형·내신 90점+ 도약
+              </p>
+            </div>
+
+            <div class="p-6 sm:p-7">
+              <dl class="divide-y divide-sky-border text-sm">
+                <div class="pb-4">
+                  <dt class="text-[11px] font-extrabold text-sky-blue uppercase">정규 시간표</dt>
+                  <dd id="diag-schedule" class="mt-1.5 text-xs leading-relaxed font-semibold text-sky-ink"></dd>
+                </div>
+                <div class="py-4">
+                  <dt class="text-[11px] font-extrabold text-sky-blue uppercase">월 원비 안내</dt>
+                  <dd id="diag-tuition" class="mt-1 text-2xl font-black tracking-tight text-sky-navy"></dd>
+                  <dd id="diag-tuition-note" class="mt-1 text-[11px] text-sky-muted"></dd>
+                </div>
+                <div class="pt-4">
+                  <dt class="text-[11px] font-extrabold text-sky-blue uppercase">핵심 관리 포인트</dt>
+                  <dd class="mt-2">
+                    <ul id="diag-points" class="space-y-2 text-xs leading-relaxed text-sky-navy"></ul>
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="mt-6 space-y-2.5">
+                <button
+                  id="diag-apply-btn"
+                  type="button"
+                  class="w-full cursor-pointer rounded-xl bg-sky-blue px-6 py-4 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(12,121,252,0.28)] transition-colors hover:bg-sky-royal"
+                >
+                  이 조건으로 무료 수준 진단 예약 &rarr;
+                </button>
+                <a
+                  href={`tel:${academy.phone}`}
+                  class="block w-full rounded-xl border border-sky-border bg-sky-ice px-6 py-3 text-center text-xs font-bold text-sky-navy hover:border-sky-blue"
+                >
+                  전화 바로 상담 ({academy.phone})
+                </a>
+              </div>
+              <p class="mt-4 text-[11px] leading-relaxed text-sky-muted">
+                * 타 학원 일정이 있는 경우 무료 상담 시 학생 개인에 맞춰 등원·보충 시간을 유연하게 조율해 드립니다.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const state = {
+        grade: '중1',
+        school: '명지중',
+        subject: '영어 + 수학',
+        goal: '서술형·내신 90점+ 도약',
+      };
+
+      const gradeConfig = {
+        '초5·6 예비중1': {
+          className: '초5·6 예비중1 주 5일 기본기 완성반',
+          schedule: '월~금 16:00~20:00 중 배정 · 과목당 매일 90분 (본수업 60분 + 개별 보충 30분)',
+          mathFee: 25,
+          engFee: 25,
+          points: [
+            '영어 5기능(문법 2회·독해 2회·듣기/동시통역 1회) + 매일 단어 TEST',
+            '수학 5단계 루틴(개념 → 연산 → 유형 → 오답노트 → 심화)',
+            '중1 입학 전 문장 형식·시제·정수와 유리수·방정식 완벽 정리',
+          ],
+        },
+        중1: {
+          className: '중1 자유학기제 실전 대비 · 원장 직강반',
+          schedule: '월~금 16:00~20:00 · 과목당 매일 90분 (본수업 60분 + 개별 보충 30분)',
+          mathFee: 25,
+          engFee: 25,
+          points: [
+            '자유학기제 기간 자체 실전 모의평가 & OMR 마킹 훈련 실시',
+            '중등 내신 서술형 40% 비중 대비 1:1 풀이·영작 첨삭',
+            '당일 오답노트 및 영어 단어 TEST 완료 후 귀가 원칙',
+          ],
+        },
+        중2: {
+          className: '중2 내신 90점+ 완성 · 원장 직강반',
+          schedule: '월~금 16:00~20:00 · 과목당 매일 90분 (본수업 60분 + 개별 보충 30분)',
+          mathFee: 25,
+          engFee: 25,
+          points: [
+            '명지중·경일중2 수학 평균 94.42점 배출 검증 커리큘럼 적용',
+            '교과서 시험대비교재 + 레벨별 SKY 자체 제작 교재 병행',
+            '매주 금요일 단원 실전 테스트 · 시험 기간 주말 오전 09:30 자습실 개방',
+          ],
+        },
+        중3: {
+          className: '중3 학교별 분반 + 화·목 고등 선행반',
+          schedule: '명지중(4시 수학·5시 보충·6시 영어) / 경일중(5시 수학·6시 보충·7시 영어) + 화·목 고등 선행',
+          mathFee: 25,
+          engFee: 25,
+          points: [
+            '명지중·경일중 학교별 전용 시간대 분반으로 내신 A등급 완성',
+            '화·목 합반 고등부 선행(2022 개정 공통수학 1·2 및 고등 구문) 연계',
+            '부산남고·경일고 진학 전 서술형·고난도 유형 기초 체력 구축',
+          ],
+        },
+        고1: {
+          className: '고1 A·B반 내신 1등급 밀착 케어반',
+          schedule: '수학 월·수·금 / 영어 화·목·토 (A반 20:00~21:30 · B반 21:30~23:00 · 토 12:30~14:00)',
+          mathFee: 30,
+          engFee: 30,
+          points: [
+            '2022 개정 공통수학 1·2 및 5등급제 내신 1등급 정밀 대비',
+            '부산남고·경일고 기출 데이터 기반 부교재·모의고사 변형 자체 제작 교재',
+            '고3까지 직강하는 베테랑 수학 원장(한T)·영어 원장 1:1 서술형 첨삭',
+          ],
+        },
+        고2: {
+          className: '고2 5등급제 내신·모의고사 심화반',
+          schedule: '수학 화·목 20:00~21:30·금 21:30~23:00 / 영어 월·수·금 20:00~21:30 (+α 보충)',
+          mathFee: 35,
+          engFee: 30,
+          points: [
+            '대수·기하 심화 유형 및 학교별 변별력 문항 집중 클리닉',
+            '학교 부교재 + 자이스토리 + 모의고사 변형문제 자체 프린트 제공',
+            '내신과 수능을 동시에 끌어올리는 고난도 독해·오답 분석 루틴',
+          ],
+        },
+        고3: {
+          className: '고3 수능·내신 파이널 + 수요일 모의고사 TEST반',
+          schedule: '수학 화·목 21:30~23:00 / 영어 월·금 21:30~23:00 (주말반) / 수요일 모의고사 TEST',
+          mathFee: 35,
+          engFee: 35,
+          points: [
+            '매주 수요일 실전 모의고사 TEST로 시간 배분 및 실전 감각 극대화',
+            '평가원·수능 기출 및 개인별 취약 단원 1:1 오답 집중 클리닉',
+            '경일고 서울대·교원대·이화여대·경북대 합격을 이끈 원장 직강 마무리',
+          ],
+        },
+      };
+
+      const render = () => {
+        const cfg = gradeConfig[state.grade] || gradeConfig['중1'];
+        const classNameEl = document.getElementById('diag-class-name');
+        const summaryEl = document.getElementById('diag-summary-line');
+        const scheduleEl = document.getElementById('diag-schedule');
+        const tuitionEl = document.getElementById('diag-tuition');
+        const tuitionNoteEl = document.getElementById('diag-tuition-note');
+        const pointsEl = document.getElementById('diag-points');
+
+        if (classNameEl) classNameEl.textContent = `${cfg.className} (${state.school})`;
+        if (summaryEl) summaryEl.textContent = `${state.grade} · ${state.school} · ${state.subject} · ${state.goal}`;
+        if (scheduleEl) scheduleEl.textContent = cfg.schedule;
+
+        let feeText = '';
+        let feeNote = '';
+        if (state.subject === '영어 + 수학') {
+          feeText = `월 ${cfg.mathFee + cfg.engFee}만 원`;
+          feeNote = `영어 ${cfg.engFee}만 원 + 수학 ${cfg.mathFee}만 원 (단과 개별 수강 가능)`;
+        } else if (state.subject === '수학 집중') {
+          feeText = `월 ${cfg.mathFee}만 원`;
+          feeNote = `수학 원장(한T) 직강 단과 기준`;
+        } else {
+          feeText = `월 ${cfg.engFee}만 원`;
+          feeNote = `영어 원장 직강 단과 기준`;
+        }
+        if (tuitionEl) tuitionEl.textContent = feeText;
+        if (tuitionNoteEl) tuitionNoteEl.textContent = feeNote;
+
+        if (pointsEl) {
+          pointsEl.innerHTML = '';
+          cfg.points.forEach((pt) => {
+            const li = document.createElement('li');
+            li.textContent = `✓ ${pt}`;
+            pointsEl.appendChild(li);
+          });
+        }
+      };
+
+      document.querySelectorAll('[data-diag-group]').forEach((groupEl) => {
+        const key = groupEl.getAttribute('data-diag-group');
+        const btns = Array.from(groupEl.querySelectorAll('[data-diag-value]'));
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-diag-value');
+            if (!key || !val) return;
+            state[key] = val;
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-pressed', active ? 'true' : 'false');
+              b.classList.toggle('border-sky-blue', active);
+              b.classList.toggle('bg-sky-blue', active);
+              b.classList.toggle('text-white', active);
+              b.classList.toggle('shadow-sm', active);
+              b.classList.toggle('border-sky-border', !active);
+              b.classList.toggle('bg-white', !active);
+              b.classList.toggle('text-sky-navy', !active);
+            });
+            render();
+          });
+        });
+      });
+
+      const applyBtn = document.getElementById('diag-apply-btn');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+          const cfg = gradeConfig[state.grade] || gradeConfig['중1'];
+          const summary = [
+            '[1분 맞춤 반 추천 선택 결과]',
+            `- 학년/학교: ${state.school} ${state.grade}`,
+            `- 희망 과목: ${state.subject}`,
+            `- 주요 학습 고민: ${state.goal}`,
+            `- 추천 과정: ${cfg.className}`,
+            '위 조건으로 30분 무료 학습 수준 진단 및 시간표 상담을 신청합니다.',
+          ].join('\n');
+
+          try {
+            window.sessionStorage.setItem(
+              'sky_diagnosis_handoff',
+              JSON.stringify({
+                schoolGrade: `${state.school} ${state.grade}`,
+                subject: state.subject,
+                summary,
+              })
+            );
+          } catch {
+            // fallback
+          }
+
+          const qs = new URLSearchParams({
+            schoolGrade: `${state.school} ${state.grade}`,
+            subject: state.subject,
+            ref: `맞춤진단_${state.school}_${state.grade}`,
+          });
+          window.location.href = `/?${qs.toString()}#reservation`;
+        });
+      }
+
+      render();
+    })();
+  </script>
+</BaseLayout>

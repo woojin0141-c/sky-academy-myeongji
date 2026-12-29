@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "protocolVersion": "0.2.1",
+  "name": "SKY영수학원 (명지 국제신도시 영·수 전문학원)",
+  "alternateName": [
+    "SKY영수학원",
+    "명지 SKY영수학원",
+    "명지 국제신도시 SKY영수학원",
+    "스카이영수학원",
+    "MYUNGJI SKY ACADEMY"
+  ],
+  "description": "부산 강서구 명지국제신도시 모아진빌딩 8층(맥도날드 옆)에 위치한 초5·6 예비중, 중등, 고등 영어·수학 원장 직강 전문학원 SKY영수학원(북부교육지원청 등록 제2609호)의 공식 AI 에이전트 디스커버리 카드입니다.",
+  "url": "https://sky-academy-myeongji.pages.dev/",
+  "version": "1.0.0",
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "text/markdown", "application/json"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "provider": {
+    "organization": "SKY영수학원 (명지 국제신도시 영·수 전문학원)",
+    "url": "https://sky-academy-myeongji.pages.dev/",
+    "registrationNumber": "북부교육지원청 등록 제2609호",
+    "foundingDate": "2018-12-15",
+    "phone": "051-714-1339",
+    "phoneInternational": "+82-51-714-1339",
+    "address": {
+      "full": "부산광역시 강서구 명지국제8로 270, 모아진빌딩 8층 (명지동)",
+      "detail": "명지국제신도시 맥도날드 옆 모아진빌딩 8층",
+      "region": "부산광역시",
+      "locality": "강서구",
+      "country": "KR",
+      "geo": {
+        "latitude": 35.097515,
+        "longitude": 128.922087
+      }
+    },
+    "businessHours": {
+      "summary": "월~금 14:00 ~ 22:00 / 토요일 10:00 ~ 14:00 / 일요일 휴무",
+      "weekday": "14:00-22:00",
+      "saturday": "10:00-14:00",
+      "sunday": "closed"
+    }
+  },
+  "serviceAreas": [
+    "부산광역시 강서구 명지국제신도시 (명지1동·명지2동)",
+    "중등: 명지중학교, 경일중학교, 오션중학교",
+    "고등: 부산남고등학교, 경일고등학교, 명호고등학교, 대저고등학교, 명지고등학교",
+    "예비중1(초5·6): 명지초등학교, 신명초등학교, 명원초등학교, 명일초등학교"
+  ],
+  "services": [
+    {
+      "id": "pre-middle-program",
+      "name": "초5·6 예비중1 영·수 기본기 완성반",
+      "description": "주 5일 매일 90분(본수업 60분 + 개별 보충 30분), 영어 5기능 및 수학 5단계 오답노트 루틴 정착"
+    },
+    {
+      "id": "middle-school-program",
+      "name": "중등부(중1~중3) 내신·서술형·고등선행반",
+      "description": "명지중·경일중 분반 운영, 자유학기제 중1 실전 모의평가, 서술형 40% 완벽 대비, 화·목 고등 선행"
+    },
+    {
+      "id": "high-school-program",
+      "name": "고등부(고1~고3) 내신 1등급·수능 완성반",
+      "description": "부산남고·경일고 기출 및 학교별 부교재 자체 제작 교재, 2022 개정 교육과정·5등급제 내신·매주 수요일 모의고사 TEST"
+    },
+    {
+      "id": "free-consultation-diagnosis",
+      "name": "무료 학습 수준 진단 및 1:1 상담 (30~40분)",
+      "description": "학교별 시험 분석 공유, 현재 수준 객관 진단, 맞춤 반·시간표 로드맵 설계 (토요일 오전 예약 가능)"
+    }
+  ],
+  "discovery": {
+    "llmsTxt": "https://sky-academy-myeongji.pages.dev/llms.txt",
+    "llmsFullTxt": "https://sky-academy-myeongji.pages.dev/llms-full.txt",
+    "academyFactsJson": "https://sky-academy-myeongji.pages.dev/api/academy-facts.json",
+    "sitemap": "https://sky-academy-myeongji.pages.dev/sitemap-index.xml",
+    "rss": "https://sky-academy-myeongji.pages.dev/rss.xml",
+    "reservationUrl": "https://sky-academy-myeongji.pages.dev/#reservation",
+    "diagnosisUrl": "https://sky-academy-myeongji.pages.dev/diagnosis",
+    "curriculumUrl": "https://sky-academy-myeongji.pages.dev/curriculum",
+    "resultsUrl": "https://sky-academy-myeongji.pages.dev/results",
+    "schoolsUrl": "https://sky-academy-myeongji.pages.dev/schools",
+    "guidesUrl": "https://sky-academy-myeongji.pages.dev/guides"
+  },
+  "sameAs": [
+    "https://blog.naver.com/sky_hant",
+    "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%AA%85%EC%A7%80%EA%B5%AD%EC%A0%9C8%EB%A1%9C%20270%20SKY%EC%98%81%EC%88%98%ED%95%99%EC%9B%90",
+    "https://map.kakao.com/link/search/SKY%EC%98%81%EC%88%98%ED%95%99%EC%9B%90%20%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%AA%85%EC%A7%80%EA%B5%AD%EC%A0%9C8%EB%A1%9C%20270"
+  ]
+}

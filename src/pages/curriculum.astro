@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import academy from '../data/academy.json';
+
+const baseUrl = academy.siteUrl.replace(/\/+$/, '');
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '커리큘럼 · 시간표 · 원비', item: `${baseUrl}/curriculum` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`커리큘럼 · 시간표 · 원비 안내 | ${academy.name}`}
+  description="명지국제신도시 SKY영수학원 초5·6 예비중1, 중등부(명지중·경일중 분반), 고등부(고1~고3) 정규 시간표, 수학 5단계·영어 5기능 커리큘럼 및 투명한 월 원비 안내입니다."
+  canonicalPath="/curriculum"
+  includeFaqSchema={false}
+  extraJsonLd={breadcrumbSchema}
+>
+  <section class="sky-hero-bg border-b border-sky-border py-12 sm:py-16">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <nav aria-label="현재 위치" class="text-xs font-medium text-sky-navy/70">
+        <a href="/" class="hover:text-sky-blue">홈</a>
+        <span class="mx-2">/</span>
+        <span class="font-bold text-sky-navy">커리큘럼 · 시간표 · 원비</span>
+      </nav>
+      <span class="mt-4 inline-block rounded-full bg-white/85 px-3.5 py-1 text-xs font-extrabold text-sky-blue">
+        CURRICULUM &amp; TUITION · 모집요강
+      </span>
+      <h1 class="mt-3 text-3xl font-black tracking-[-0.03em] text-sky-navy sm:text-4xl">
+        정규 시간표 · 커리큘럼 · 투명한 원비 안내
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#1f3b64] sm:text-base">
+        2018년부터 강사 교체 없이 수학·영어 각 과목 원장이 고3까지 직접 강의합니다. 학생별 타 학원 일정에 맞춰 등원·보충 시간 조율이 가능합니다.
+      </p>
+    </div>
+  </section>
+
+  <article class="bg-white py-14 sm:py-20">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-6">
+      <!-- 과목별 핵심 교육 시스템 -->
+      <section class="grid gap-6 md:grid-cols-2">
+        <div class="overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs">
+          <div class="bg-sky-royal px-7 py-4 text-white">
+            <p class="text-[11px] font-bold tracking-wider text-sky-pill uppercase">Mathematics · 5-Step Mastery</p>
+            <h2 class="mt-1 text-xl font-extrabold">수학 원장(한T) 직강 5단계 루틴</h2>
+          </div>
+          <div class="p-7">
+            <p class="text-sm leading-relaxed text-sky-muted">
+              “자기 손으로 풀지 않으면 아는 것이 아니다!” — 고3까지 직접 강의하는 베테랑 수학 원장이 개념부터 서술형 첨삭까지 책임 지도합니다.
+            </p>
+            <ol class="mt-5 space-y-2.5 text-sm text-sky-navy">
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-blue">01. 개념 익히기</strong> — 공식 암기가 아닌 원리와 증명 중심 이해</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-blue">02. 연산 훈련</strong> — 부호·계산 실수 원천 차단 정확도 훈련</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-blue">03. 유형별 풀이</strong> — 대표 유형과 내신 변형 조건 해석</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-blue">04. 오답노트</strong> — 당일 틀린 문제 자기 손으로 재풀이 통과</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-blue">05. 심화 응용</strong> — 2022 개정 교육과정·5등급제 고난도 완성</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-[24px] border border-sky-border bg-white shadow-xs">
+          <div class="bg-sky-indigo px-7 py-4 text-white">
+            <p class="text-[11px] font-bold tracking-wider text-sky-pill uppercase">English · 5-Skill Balance</p>
+            <h2 class="mt-1 text-xl font-extrabold">영어 원장 직강 5기능 완성 프로그램</h2>
+          </div>
+          <div class="p-7">
+            <p class="text-sm leading-relaxed text-sky-muted">
+              Reading · Writing · Speaking · Listening · Feeling의 균형 잡힌 영어 실력 위에 내신 서술형 영작과 수능 독해 경쟁력을 세웁니다.
+            </p>
+            <ul class="mt-5 space-y-2.5 text-sm text-sky-navy">
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-indigo">주 2회 문법</strong> — 문장 형식·시제·어법 원리와 서술형 영작 연결</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-indigo">주 2회 독해</strong> — 정확한 구문 분석과 수능형 논리 독해 훈련</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-indigo">주 1회 듣기·동시통역</strong> — 실전 청해력 및 문장 감각 체화</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-indigo">매일 단어 TEST</strong> — 당일 어휘 암기 통과 후 귀가</li>
+              <li class="rounded-xl bg-sky-ice px-4 py-2.5"><strong class="text-sky-indigo">고등 자체 변형교재</strong> — 학교 부교재 + 모의고사 변형문제 집중 대비</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 학년별 정규 시간표 및 월 원비 표 -->
+      <section class="mt-14">
+        <h2 class="text-2xl font-extrabold text-sky-navy">학년별 정규 시간표 및 월 원비표</h2>
+        <p class="mt-1.5 text-xs text-sky-muted">
+          {academy.registrationNumber} · 영어·수학 단과 또는 동시 수강 선택 가능
+        </p>
+
+        <div class="mt-5 overflow-x-auto rounded-[20px] border border-sky-border bg-white shadow-2xs">
+          <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+            <caption class="sr-only">SKY영수학원 학년별 시간표, 커리큘럼 및 월 원비표</caption>
+            <thead>
+              <tr class="border-b-2 border-sky-navy bg-sky-ice">
+                <th scope="col" class="px-5 py-4 text-xs font-extrabold text-sky-navy">과정</th>
+                <th scope="col" class="px-5 py-4 text-xs font-extrabold text-sky-navy">정규 시간표</th>
+                <th scope="col" class="px-5 py-4 text-xs font-extrabold text-sky-navy">수학 핵심</th>
+                <th scope="col" class="px-5 py-4 text-xs font-extrabold text-sky-navy">영어 핵심</th>
+                <th scope="col" class="px-5 py-4 text-xs font-extrabold text-sky-blue">월 원비</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sky-border">
+              {academy.curriculumTable.map((row) => (
+                <tr class="hover:bg-sky-ice/60">
+                  <th scope="row" class="px-5 py-5 align-top font-extrabold text-sky-navy">{row.division}</th>
+                  <td class="px-5 py-5 align-top text-xs leading-[1.8] font-medium text-sky-ink">{row.schedule}</td>
+                  <td class="px-5 py-5 align-top text-xs leading-[1.8] text-sky-muted">{row.mathFocus}</td>
+                  <td class="px-5 py-5 align-top text-xs leading-[1.8] text-sky-muted">{row.englishFocus}</td>
+                  <td class="px-5 py-5 align-top text-xs font-extrabold leading-[1.8] text-sky-blue">{row.tuition}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 시험 대비 교재 & 자습실 운영 -->
+      <section class="mt-14 grid gap-6 md:grid-cols-3">
+        {[
+          {
+            badge: 'MIDDLE SCHOOL',
+            title: '중등부 시험 대비 교재',
+            body: '교과서 기반 시험대비교재와 레벨별 SKY 자체 제작 교재를 병행하며, 학생 개별 약점에 따라 보충 교재를 맞춤형으로 구성합니다.',
+          },
+          {
+            badge: 'HIGH SCHOOL',
+            title: '고등부 시험 대비 교재',
+            body: '부산남고·경일고 등 학교별 부교재, 자이스토리, 모의고사 변형문제 및 학교별 기출 데이터를 반영한 자체 제작 예상문제집으로 실전에 대비합니다.',
+          },
+          {
+            badge: 'STUDY ROOM & CONTEST',
+            title: '자습실 · 주간 평가 · 경시대회',
+            body: '시험 기간 주말 오전 09:30부터 학원 자습실을 개방하며, 매주 주간·수요일 모의평가와 주기적인 SKY경시대회로 자기주도 학습 동기를 높입니다.',
+          },
+        ].map((card) => (
+          <div class="rounded-[20px] border border-sky-border bg-sky-ice/70 p-6">
+            <span class="rounded-full bg-white px-3 py-1 text-[10px] font-extrabold text-sky-blue ring-1 ring-sky-border">{card.badge}</span>
+            <h3 class="mt-3 text-base font-extrabold text-sky-navy">{card.title}</h3>
+            <p class="mt-2 text-xs leading-[1.8] text-sky-muted">{card.body}</p>
+          </div>
+        ))}
+      </section>
+
+      <div class="mt-14 flex flex-wrap items-center gap-3 border-t border-sky-border pt-8">
+        <a
+          href="/diagnosis"
+          class="rounded-full bg-sky-blue px-7 py-3.5 text-xs font-extrabold text-white shadow-sm hover:bg-sky-royal"
+        >
+          1분 맞춤 반 추천 받기 &rarr;
+        </a>
+        <a
+          href="/#reservation"
+          class="rounded-full border border-sky-navy bg-white px-7 py-3.5 text-xs font-extrabold text-sky-navy hover:bg-sky-tint"
+        >
+          무료 학습 상담 예약
+        </a>
+        <a
+          href={`tel:${academy.phone}`}
+          class="rounded-full border border-sky-border bg-sky-ice px-6 py-3.5 text-xs font-bold text-sky-navy hover:border-sky-blue"
+        >
+          전화 문의 ({academy.phone})
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,227 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import academy from '../../data/academy.json';
+import { GUIDES, type GuideItem } from '../../data/guides';
+
+export async function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props as { guide: GuideItem };
+const allResults = await getCollection('results');
+const resultMap = new Map(allResults.map((r) => [r.id, r]));
+const relatedResults = guide.relatedResultSlugs
+  .map((slug) => resultMap.get(slug))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+const otherGuides = GUIDES.filter((g) => g.slug !== guide.slug);
+
+const baseUrl = academy.siteUrl.replace(/\/+$/, '');
+const pagePath = `/guides/${guide.slug}`;
+const resolvedOgImage = guide.ogImage ?? '/images/og-sky-academy.webp';
+
+const inquiryParams = new URLSearchParams({
+  schoolGrade: guide.inquiryGrade,
+  subject: guide.inquirySubject,
+  ref: `가이드_${guide.shortTitle}`,
+});
+const inquiryHref = `/?${inquiryParams.toString()}#reservation`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.metaDescription,
+  url: `${baseUrl}${pagePath}`,
+  datePublished: guide.updatedDate,
+  dateModified: guide.updatedDate,
+  inLanguage: 'ko-KR',
+  image: [`${baseUrl}${resolvedOgImage}`],
+  author: { '@type': 'Organization', '@id': `${baseUrl}/#organization`, name: academy.fullName, url: baseUrl },
+  publisher: { '@type': 'Organization', '@id': `${baseUrl}/#organization`, name: academy.fullName, url: baseUrl },
+  about: guide.targetQueries,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: guide.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: `${baseUrl}/` },
+    { '@type': 'ListItem', position: 2, name: '학습·입시 가이드', item: `${baseUrl}/guides` },
+    { '@type': 'ListItem', position: 3, name: guide.shortTitle, item: `${baseUrl}${pagePath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${guide.title} | ${academy.name}`}
+  description={guide.metaDescription}
+  canonicalPath={pagePath}
+  ogImage={resolvedOgImage}
+  includeFaqSchema={false}
+  extraJsonLd={[articleSchema, faqSchema, breadcrumbSchema]}
+>
+  <section class="sky-hero-bg border-b border-sky-border py-12 sm:py-16">
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-6">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-medium text-sky-navy/70">
+        <a href="/" class="hover:text-sky-blue">홈</a>
+        <span>/</span>
+        <a href="/guides" class="hover:text-sky-blue">학습·입시 가이드</a>
+        <span>/</span>
+        <span class="font-bold text-sky-navy">{guide.shortTitle}</span>
+      </nav>
+      <span class="mt-4 inline-block rounded-full bg-white/85 px-3.5 py-1 text-xs font-extrabold text-sky-blue">
+        {guide.eyebrow}
+      </span>
+      <h1 class="mt-3 text-3xl font-black leading-tight tracking-[-0.03em] text-sky-navy sm:text-4xl">
+        {guide.title}
+      </h1>
+      <p class="mt-3 text-xs font-medium text-sky-navy/75">
+        작성 · 검수: {academy.fullName} | 업데이트: {guide.updatedDate} | 상담문의: {academy.phone}
+      </p>
+    </div>
+  </section>
+
+  <article class="bg-white py-12 sm:py-16">
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-6">
+      <div class="rounded-[20px] border-l-4 border-sky-blue bg-sky-ice p-6 sm:p-7">
+        <p class="text-[11px] font-extrabold tracking-wider text-sky-blue uppercase">Quick Answer · 핵심 요약</p>
+        <p class="mt-2 text-sm leading-[1.9] font-medium text-sky-navy sm:text-[15px]">
+          {guide.answerSummary}
+        </p>
+      </div>
+
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {guide.keyFacts.map((fact) => (
+          <div class="rounded-2xl border border-sky-border bg-white p-4 shadow-2xs">
+            <dt class="text-[11px] font-extrabold text-sky-blue uppercase">{fact.label}</dt>
+            <dd class="mt-1.5 text-xs font-semibold leading-relaxed text-sky-navy">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-12 space-y-12">
+        {guide.sections.map((sec) => (
+          <section class="space-y-4">
+            <h2 class="border-b-2 border-sky-tint pb-3 text-xl font-extrabold text-sky-navy">
+              {sec.heading}
+            </h2>
+            {sec.paragraphs.map((p) => (
+              <p class="text-sm leading-[1.9] text-[#374151] sm:text-[15px]">{p}</p>
+            ))}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="space-y-2.5 pt-2 text-sm leading-[1.85] text-[#374151]">
+                {sec.bullets.map((b) => (
+                  <li class="rounded-xl bg-sky-ice/70 px-4 py-3">✓ {b}</li>
+                ))}
+              </ul>
+            )}
+            {sec.table && (
+              <div class="mt-4 overflow-x-auto rounded-[20px] border border-sky-border">
+                <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+                  <caption class="sr-only">{sec.table.caption}</caption>
+                  <thead>
+                    <tr class="border-b-2 border-sky-navy bg-sky-ice">
+                      {sec.table.headers.map((h) => (
+                        <th class="px-5 py-3.5 text-xs font-extrabold text-sky-navy">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-sky-border">
+                    {sec.table.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, cIdx) => (
+                          <td class:list={['px-5 py-4 align-top text-xs leading-[1.8]', cIdx === 0 ? 'font-extrabold text-sky-navy' : 'text-[#374151]']}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ))}
+
+        {relatedResults.length > 0 && (
+          <section class="border-t border-sky-border pt-10">
+            <h2 class="text-lg font-extrabold text-sky-navy">관련 검증 성과 사례</h2>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              {relatedResults.map((res) => (
+                <a
+                  href={`/results/${res.id}`}
+                  class="group rounded-2xl border border-sky-border bg-sky-ice/60 p-5 hover:border-sky-blue hover:bg-white"
+                >
+                  <p class="text-[11px] font-bold text-sky-blue">{res.data.school} · {res.data.publishedDate}</p>
+                  <h3 class="mt-1.5 text-sm font-extrabold text-sky-navy group-hover:text-sky-blue">{res.data.title}</h3>
+                  <p class="mt-1.5 text-xs leading-relaxed text-sky-muted">{res.data.summary}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {guide.faqs.length > 0 && (
+          <section class="border-t border-sky-border pt-10">
+            <h2 class="text-lg font-extrabold text-sky-navy">관련 자주 묻는 질문</h2>
+            <div class="mt-4 space-y-3">
+              {guide.faqs.map((faq, idx) => (
+                <details class="studio-faq rounded-2xl border border-sky-border bg-sky-ice/70 px-5 py-4" open={idx === 0}>
+                  <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm font-bold text-sky-navy">
+                    <span>Q. {faq.question}</span>
+                    <span class="faq-plus text-lg font-bold text-sky-blue">+</span>
+                  </summary>
+                  <div class="mt-3 border-t border-sky-border pt-3 text-sm leading-[1.85] text-sky-muted">{faq.answer}</div>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div class="flex flex-wrap items-center gap-3 border-t border-sky-border pt-8">
+          <a
+            href={inquiryHref}
+            class="rounded-full bg-sky-blue px-7 py-3.5 text-xs font-extrabold text-white shadow-sm hover:bg-sky-royal"
+          >
+            이 주제로 무료 학습 상담 예약 &rarr;
+          </a>
+          <a
+            href="/diagnosis"
+            class="rounded-full border border-sky-navy bg-white px-6 py-3.5 text-xs font-extrabold text-sky-navy hover:bg-sky-tint"
+          >
+            1분 맞춤 반 추천 받기
+          </a>
+        </div>
+
+        <section class="border-t border-sky-border pt-8">
+          <p class="text-[11px] font-extrabold text-sky-blue uppercase">Other Guides</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {otherGuides.map((g) => (
+              <a
+                href={`/guides/${g.slug}`}
+                class="rounded-full bg-sky-ice px-3.5 py-2 text-xs font-semibold text-sky-navy hover:bg-sky-tint hover:text-sky-blue"
+              >
+                {g.shortTitle}
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

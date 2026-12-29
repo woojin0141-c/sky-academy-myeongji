@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import academy from '../data/academy.json';
+---
+
+<BaseLayout
+  title={`페이지를 찾을 수 없습니다 | ${academy.name}`}
+  description="요청하신 페이지를 찾을 수 없습니다. SKY영수학원 메인 페이지 또는 커리큘럼·상담 안내로 이동해 주세요."
+  canonicalPath="/404"
+  includeFaqSchema={false}
+  noindex={true}
+>
+  <section class="bg-studio-white py-28 sm:py-36">
+    <div class="mx-auto max-w-[720px] px-6 text-center">
+      <p class="text-xs font-medium tracking-[0.2em] text-studio-muted uppercase">404 · Not Found</p>
+      <h1 class="mt-4 text-3xl font-semibold tracking-[-0.03em] text-studio-charcoal sm:text-4xl">
+        요청하신 페이지를 찾을 수 없습니다.
+      </h1>
+      <p class="mt-4 text-sm leading-[1.85] text-studio-muted">
+        주소가 변경되었거나 삭제된 페이지입니다. 아래 버튼을 통해 SKY영수학원 홈 또는 시간표·상담 안내로 이동해 주세요.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="border border-studio-charcoal bg-studio-charcoal px-6 py-3 text-xs font-medium text-studio-white transition-colors hover:bg-studio-white hover:text-studio-charcoal"
+        >
+          홈으로 이동
+        </a>
+        <a
+          href="/curriculum"
+          class="border border-studio-line px-6 py-3 text-xs font-medium text-studio-charcoal hover:border-studio-charcoal"
+        >
+          시간표 · 원비 보기
+        </a>
+        <a
+          href="/#reservation"
+          class="border border-studio-line px-6 py-3 text-xs font-medium text-studio-charcoal hover:border-studio-charcoal"
+        >
+          무료 상담 예약
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
