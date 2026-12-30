@@ -37,14 +37,23 @@ const widgetAssets = BLOG_ASSETS.filter((a) => a.group === 'widget');
             고급스럽게 보이도록 <strong>모바일 풀스크린 커버 · 원형 아바타 · 1:1 대표글 카드 4종 · 본문 말풍선 CTA 2종</strong>을 완벽 제작했습니다.
           </p>
         </div>
-        <a
-          href={academy.social.naverBlog.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sky-cta-shimmer inline-flex items-center gap-2 rounded-full bg-[#03c75a] px-6 py-3 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5"
-        >
-          네이버 블로그 열기 (sky_hant) &nearr;
-        </a>
+        <div class="flex flex-wrap gap-2.5">
+          <a
+            href="/downloads/sky-blog-extension.zip"
+            download="sky-blog-extension.zip"
+            class="sky-cta-shimmer inline-flex items-center gap-2 rounded-full bg-sky-blue px-6 py-3 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-sky-royal"
+          >
+            ⚡ 모바일·PC 자동 적용 크롬 확장 ZIP 다운로드 &darr;
+          </a>
+          <a
+            href={academy.social.naverBlog.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-[#03c75a] px-6 py-3 text-xs font-extrabold text-white shadow-md transition-transform hover:-translate-y-0.5"
+          >
+            네이버 블로그 열기 (sky_hant) &nearr;
+          </a>
+        </div>
       </div>
     </div>
   </section>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "SKY영수학원 블로그 테마·모바일 자동 적용기",
+  "version": "1.0.0",
+  "description": "명지 SKY영수학원 네이버 블로그(sky_hant) 모바일 커버·프로필·1:1 대표글 카드 및 PC 배경·타이틀·사이드바 위젯 6종 원클릭 자동 적용 확장프로그램",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://sky-academy-myeongji.pages.dev/*",
+    "https://m.blog.naver.com/*",
+    "https://blog.naver.com/*",
+    "https://admin.blog.naver.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "SKY 블로그 테마 자동 적용",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://m.blog.naver.com/*",
+        "https://blog.naver.com/*",
+        "https://admin.blog.naver.com/*"
+      ],
+      "js": ["content_script.js"],
+      "css": ["panel.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

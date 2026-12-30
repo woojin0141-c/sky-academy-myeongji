@@ -1,0 +1,191 @@
+#sky-ext-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: #ffffff;
+  border: 2px solid #0c79fc;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(3, 40, 95, 0.24);
+  overflow: hidden;
+  color: #1a1a1a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#sky-ext-panel.is-collapsed {
+  width: auto;
+  border-radius: 999px;
+}
+
+#sky-ext-panel.is-collapsed .sky-ext-body {
+  display: none;
+}
+
+.sky-ext-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(135deg, #03285f, #0c79fc);
+  color: #ffffff;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sky-ext-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.sky-ext-toggle {
+  border: 0;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sky-ext-body {
+  padding: 12px;
+  max-height: 76vh;
+  overflow-y: auto;
+}
+
+.sky-ext-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #eef6ff;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.sky-ext-tab {
+  border: 0;
+  background: transparent;
+  color: #4a5568;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sky-ext-tab.is-active {
+  background: #0c79fc;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(12, 121, 252, 0.28);
+}
+
+.sky-ext-pane {
+  display: none;
+}
+
+.sky-ext-pane.is-active {
+  display: block;
+}
+
+.sky-ext-group {
+  background: #f5f8fc;
+  border: 1px solid #dce6f2;
+  border-radius: 12px;
+  padding: 9px;
+  margin-bottom: 8px;
+}
+
+.sky-ext-group-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: #03285f;
+  margin-bottom: 6px;
+}
+
+.sky-ext-btn {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 5px;
+  text-align: left;
+  transition: opacity 0.15s ease;
+}
+
+.sky-ext-btn:last-child {
+  margin-bottom: 0;
+}
+
+.sky-ext-btn:hover {
+  opacity: 0.9;
+}
+
+.sky-ext-btn-primary {
+  background: #0c79fc;
+  color: #ffffff;
+}
+
+.sky-ext-btn-navy {
+  background: #03285f;
+  color: #ffffff;
+}
+
+.sky-ext-btn-soft {
+  background: #ffffff;
+  color: #03285f;
+  border: 1px solid #c3e3ff;
+}
+
+.sky-ext-btn-green {
+  background: #03c75a;
+  color: #ffffff;
+}
+
+.sky-ext-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.sky-ext-grid2 .sky-ext-btn {
+  margin-bottom: 0;
+  text-align: center;
+  padding: 7px 6px;
+  font-size: 11px;
+}
+
+.sky-ext-log {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #03285f;
+  color: #eaf3ff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.sky-ext-select {
+  width: 100%;
+  border: 1px solid #c3e3ff;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #03285f;
+  background: #ffffff;
+  margin-bottom: 6px;
+}
