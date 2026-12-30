@@ -19,6 +19,7 @@ featured: true
 order: 1
 coverImage: '/images/notebook-covers.webp'
 coverAlt: 'SKY영수학원 예비중1 겨울방학 주 4회 대면수업 및 주 1회 자기주도 과제 노트'
+blogUrl: 'https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224536563414&categoryNo=8'
 ---
 
 ## 겨울방학 시작, 왜 지금이 '1년을 준비하는 기간'일까요?
