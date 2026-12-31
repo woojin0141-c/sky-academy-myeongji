@@ -69,6 +69,17 @@
     "blogNoticeUrl": "https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224535617396&categoryNo=8",
     "blogNotebookUrl": "https://blog.naver.com/PostView.naver?blogId=sky_hant&logNo=224535616668&categoryNo=1"
   },
+  "holidayNotice": {
+    "active": true,
+    "badge": "2027 HAPPY NEW YEAR · 학원 방학 안내",
+    "title": "학원 방학 휴원 안내 (12.31 ~ 1.4) & 2027년 새해 인사",
+    "period": "2026년 12월 31일(목) ~ 2027년 1월 4일(월) (5일간 휴원)",
+    "reopenDate": "2027년 1월 5일(화) 정상 수업 개강",
+    "greeting": "한 해 동안 SKY영수학원을 믿고 함께해 주신 학부모님과 학생 여러분께 깊이 감사드립니다. 2027년 새해 복 많이 받으시고 가정에 건강과 행복이 가득하시길 기원합니다.",
+    "inquiryNote": "방학 기간 중 상담 예약은 홈페이지 또는 카카오톡 [SKY영수학원 채널]로 남겨주시면 1월 5일(화)부터 순차 연락드립니다.",
+    "image": "/images/notice-winter-break-2027.webp",
+    "detailUrl": "/results/2027-new-year-winter-break-notice"
+  },
   "serviceAreas": [
     "부산 강서구 명지국제신도시 (명지1동·명지2동)",
     "명지중·경일중·오션중 · 부산남고·경일고·명호고·대저고·명지고",

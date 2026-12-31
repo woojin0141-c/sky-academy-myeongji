@@ -259,13 +259,15 @@
         <div class="sky-ext-group">
           <div class="sky-ext-group-title">1:1 대표글 썸네일 카드 주입 (스마트에디터)</div>
           <select id="sky-thumb-select" class="sky-ext-select">
+            <option value="/images/blog-notice-winter-break-2027.png">🎉 12.31~1.4 방학 안내 &amp; 2027 새해 인사 (1:1)</option>
+            <option value="/images/notice-winter-break-2027.png">🌅 12.31~1.4 방학 안내 &amp; 2027 새해 인사 (와이드)</option>
             <option value="/images/blog-thumb-reform2027.png">① 2027 중등 주4회+수요일 개편</option>
             <option value="/images/blog-thumb-notebooks.png">② 자체 제작 개념·3단계 오답노트</option>
             <option value="/images/blog-thumb-results.png">③ 부산남고 1등급·중2 94.42점</option>
             <option value="/images/blog-thumb-consult.png">④ 무료 수준 진단·시간표/원비</option>
           </select>
           <button type="button" class="sky-ext-btn sky-ext-btn-primary" id="sky-inject-thumb">
-            🖼 선택한 1:1 대표글 카드 자동 주입
+            🖼 선택한 대표글 카드 자동 주입
           </button>
         </div>
 
