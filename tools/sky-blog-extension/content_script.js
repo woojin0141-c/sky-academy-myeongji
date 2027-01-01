@@ -259,6 +259,8 @@
         <div class="sky-ext-group">
           <div class="sky-ext-group-title">1:1 대표글 썸네일 카드 주입 (스마트에디터)</div>
           <select id="sky-thumb-select" class="sky-ext-select">
+            <option value="/images/blog-middle-winter-break-guide.png">📚 중학생 방학 보내는 방법 (1:1)</option>
+            <option value="/images/middle-winter-break-guide.png">📘 중학생 방학 보내는 방법 (와이드)</option>
             <option value="/images/blog-notice-winter-break-2027.png">🎉 12.31~1.4 방학 안내 &amp; 2027 새해 인사 (1:1)</option>
             <option value="/images/notice-winter-break-2027.png">🌅 12.31~1.4 방학 안내 &amp; 2027 새해 인사 (와이드)</option>
             <option value="/images/blog-thumb-reform2027.png">① 2027 중등 주4회+수요일 개편</option>
